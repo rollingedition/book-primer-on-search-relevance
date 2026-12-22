@@ -56,3 +56,6 @@ say = "HyDE's vector for a query is the average of the hypothetical product's em
 section = "understanding-queries-decisions"
 starts = "| Measure | [BM25,"
 say = "A table of the chapter's {{out:synonym-expansion-train-and-test:planned test comparisons}} planned comparisons on the test queries, one per column: BM25 with synonyms, semantic retrieval with the class boost, BM25 and semantic retrieval each on the LLM's rewrite, and semantic retrieval with HyDE, each against the same retriever on the query as typed. Its rows give the mean difference, the wins, losses and ties, both p-values, whether the difference is established, the 99% interval, and whether the t-test and the interval agree. The only established difference is semantic retrieval's loss on the LLM's rewrite, {{out:llm-rewrites-on-test:llm rewrite, semantic, mean difference}}."
+
+[terms]
+"arXiv" = "archive"

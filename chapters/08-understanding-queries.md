@@ -163,6 +163,8 @@ For BM25, condensed nDCG@10 goes from {{out:llm-rewrites-on-test:llm rewrite, bm
 
 The rewrite didn't help BM25: it moved the other way from what Weller et al. and query2doc report, though not by an established amount. The rewrite's harm to semantic retrieval is what Weller et al. found for strong retrievers. Both results hold for this model, this prompt and these queries.
 
+One preliminary study found a case where rewriting does help. In a single unreviewed preprint, Pachet reports that embedding models retrieve less well when people put casual, first-person questions to formal, encyclopedic text, and that rewriting the query toward the documents' style recovers the loss on average ([Pachet, 2026, arXiv 2612.20045](https://arxiv.org/abs/2612.20045)). The store doesn't have that gap. Its queries are short strings of keywords, not questions, and its catalog text is product data: a name, a class, a few attributes and a short description. A rewrite has little of that kind to recover here, which fits the loss we measured.
+
 The queries that move most show what a rewrite does. Read them with the number of unjudged products in each rewritten top 10, which the metric counts as irrelevant:
 
 [Example: rewrite-largest-changes](../examples/rewrite-largest-changes.py)
