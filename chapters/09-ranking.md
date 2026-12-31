@@ -279,6 +279,8 @@ A live ranker computes features and calls models while the shopper waits, with c
 
 **An LLM reranker belongs to one model version and one prompt.** A different digest (the hash that identifies the exact weights), quantization (the precision the weights are stored at) or prompt wording can change every answer, and with [positional bias](#llm-position-bias), so can a change in retrieval's order. The LLM recording's manifest records the digest and both prompts verbatim; re-measure whenever either changes.
 
+**A quantized copy can rank slightly worse.** A single 2026 paper, preliminary until others reproduce it, reports that quantizing a reranker or an embedding model to save memory can lower nDCG@10 by a small amount that a coarse test, with few judgments per query, can miss ([Wendlinger et al., 2026, arXiv 2612.39298](https://arxiv.org/abs/2612.39298)). A first check, adapted from the same paper, needs no judgments: before you ship a quantized copy, compare its top 10 with the full-precision copy's on your own queries, and count the queries where the two differ. Then confirm with judgments, because a changed top 10 can be better, worse or equally good.
+
 **Unfamiliar queries can do worse.** A comparison of 22 reranking methods found that LLM rerankers do better on familiar queries, while "their generalization ability to novel queries varies" ([Abdallah et al., 2025](https://arxiv.org/abs/2508.16757)). Watch queries about products and styles newer than the model's training data.
 
 **Every reranker adds a call on the shopper's path.** Count calls and text per query, as in [the budget](#rerank-depth-from-budget), set a timeout, and fall back to retrieval's order when the reranker doesn't answer in time.
