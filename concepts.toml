@@ -10,7 +10,8 @@ section = "store-data"
 example = "judge-first-results"
 
 [concepts.relations]
-prerequisite-of = ["grade"]
+prerequisite-of = ["grade", "unjudged", "judge"]
+part-of = ["regression-set"]
 
 [[concepts]]
 id = "grade"
@@ -18,6 +19,9 @@ term = "grade"
 definition = "a grade is the number that stands for a judgment's label."
 section = "store-data"
 example = "load-the-store"
+
+[concepts.relations]
+prerequisite-of = ["judging-guidelines"]
 
 [[concepts]]
 id = "relevant"
@@ -28,6 +32,7 @@ example = "judge-first-results"
 
 [concepts.relations]
 measured-from = ["judgment"]
+prerequisite-of = ["precision-at-k", "recall-at-k", "reciprocal-rank"]
 
 [[concepts]]
 id = "retrieval"
@@ -37,7 +42,8 @@ section = "rank-with-bm25"
 example = "first-bm25-search"
 
 [concepts.relations]
-prerequisite-of = ["ranking", "reranking"]
+prerequisite-of = ["ranking", "reranking", "ranking-candidate"]
+part-of = ["retrieval-augmented-generation"]
 
 [[concepts]]
 id = "bm25"
@@ -51,6 +57,7 @@ wikidata = "Q2068750"
 computed-from = ["term-frequency", "inverse-document-frequency"]
 implemented-by = [{ to = "bm25s", versions = ">=0.3" }]
 same-as = ["https://rollingedition.com/concepts/retrieval-augmented-generation/bm25"]
+part-of = ["lexical-retrieval"]
 
 [[concepts]]
 id = "ranking"
@@ -61,6 +68,7 @@ example = "first-bm25-search"
 
 [concepts.relations]
 contrasts-with = ["retrieval"]
+part-of = ["run"]
 
 [[concepts]]
 id = "run"
@@ -68,6 +76,9 @@ term = "run"
 definition = "The rankings for every query in a set form a run, written as `{query_id: [product_id, ...]}`, best first."
 section = "score-every-test-query"
 example = "bm25-test-scores"
+
+[concepts.relations]
+prerequisite-of = ["evaluation-harness"]
 
 [[concepts]]
 id = "semantic-retrieval"
@@ -77,9 +88,10 @@ section = "search-by-meaning"
 example = "first-semantic-search"
 
 [concepts.relations]
-broader = ["retrieval"]
+broader = ["retrieval", "nearest-neighbour-search"]
 contrasts-with = ["lexical-retrieval"]
 prerequisite-of = ["hybrid-retrieval"]
+computed-from = ["cosine-similarity"]
 
 [[concepts]]
 id = "embedding"
@@ -91,6 +103,7 @@ example = "first-semantic-search"
 
 [concepts.relations]
 prerequisite-of = ["search-and-recommendation/semantic-retrieval"]
+broader = ["https://rollingedition.com/concepts/artificial-intelligence/vector"]
 
 [[concepts]]
 id = "reranking"
@@ -117,6 +130,11 @@ aliases = ["LLM"]
 definition = "An LLM is a model trained on large amounts of text to generate text in response to a prompt."
 section = "rerank-with-cross-encoder"
 
+[concepts.relations]
+broader = ["https://rollingedition.com/concepts/natural-language-processing/language-model"]
+prerequisite-of = ["hypothetical-document"]
+part-of = ["retrieval-augmented-generation"]
+
 [[concepts]]
 id = "information-need"
 term = "information need"
@@ -133,6 +151,9 @@ term = "intent"
 definition = "A shopper's intent is what they want to do."
 section = "intent-in-product-search"
 
+[concepts.relations]
+prerequisite-of = ["judgment"]
+
 [[concepts]]
 id = "target-entity"
 term = "target entity"
@@ -142,6 +163,7 @@ example = "predicted-class-check"
 
 [concepts.relations]
 contrasts-with = ["modifier"]
+part-of = ["intent"]
 
 [[concepts]]
 id = "modifier"
@@ -149,6 +171,9 @@ term = "modifier"
 aliases = ["modifiers"]
 definition = "the query's modifiers are the attributes the shopper asked for."
 section = "intent-in-product-search"
+
+[concepts.relations]
+part-of = ["intent"]
 
 [[concepts]]
 id = "binary-label"
@@ -159,6 +184,7 @@ example = "binary-labels-hide-partial"
 
 [concepts.relations]
 contrasts-with = ["graded-label"]
+broader = ["judgment"]
 
 [[concepts]]
 id = "graded-label"
@@ -167,6 +193,9 @@ aliases = ["graded judgments"]
 definition = "A graded label, such as WANDS's exact, partial or irrelevant, says how relevant."
 section = "graded-relevance"
 example = "binary-labels-hide-partial"
+
+[concepts.relations]
+broader = ["judgment"]
 
 [[concepts]]
 id = "gain"
@@ -179,6 +208,7 @@ example = "gain-choice-changes-ndcg"
 
 [concepts.relations]
 part-of = ["search-and-recommendation/dcg"]
+computed-from = ["search-and-recommendation/grade"]
 
 [[concepts]]
 id = "position-bias"
@@ -193,6 +223,9 @@ term = "cascade model"
 definition = "In the cascade model, users read results from top to bottom and leave at the first worthwhile document"
 section = "clicks-are-not-judgments"
 example = "cascade-clicks"
+
+[concepts.relations]
+broader = ["click-model"]
 
 [[concepts]]
 id = "presentation-bias"
@@ -219,6 +252,9 @@ definition = "A product without a judgment for a query is unjudged for it"
 section = "pooled-judgments"
 example = "trundle-daybeds-unjudged"
 
+[concepts.relations]
+prerequisite-of = ["condensed-list"]
+
 [[concepts]]
 id = "judged-at-k"
 term = "Judged@k"
@@ -238,6 +274,9 @@ aliases = ["condensed"]
 definition = "the condensed list, a ranking with its unjudged products dropped before scoring, so the judged ones move up"
 section = "unjudged-results"
 example = "condensed-ndcg"
+
+[concepts.relations]
+computed-from = ["ranking"]
 
 [[concepts]]
 id = "precision-at-k"
@@ -308,6 +347,7 @@ example = "ndcg-from-scratch"
 [concepts.relations]
 computed-from = ["dcg"]
 implemented-by = [{ to = "scikit-learn", versions = ">=1.9" }]
+contrasts-with = ["precision-at-k", "reciprocal-rank"]
 
 [[concepts]]
 id = "per-query-differences"
@@ -318,12 +358,16 @@ example = "per-query-hybrid-versus-bm25"
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/llm-evaluation/paired-difference"]
+computed-from = ["run"]
 
 [[concepts]]
 id = "significance-test"
 term = "significance test"
 definition = "A significance test asks how surprising a gap between two rankers would be under the null hypothesis"
 section = "permutation-test-on-queries"
+
+[concepts.relations]
+prerequisite-of = ["bonferroni-correction", "power", "peeking"]
 
 [[concepts]]
 id = "null-hypothesis"
@@ -332,7 +376,7 @@ definition = "the null hypothesis, the assumption that the rankers are equally g
 section = "permutation-test-on-queries"
 
 [concepts.relations]
-prerequisite-of = ["significance-test", "p-value"]
+prerequisite-of = ["significance-test", "p-value", "aa-test"]
 
 [[concepts]]
 id = "p-value"
@@ -355,6 +399,7 @@ section = "permutation-test-on-queries"
 broader = ["significance-test"]
 computed-from = ["per-query-differences"]
 close-to = ["https://rollingedition.com/concepts/artificial-intelligence/paired-comparison"]
+part-of = ["evaluation-harness"]
 
 [[concepts]]
 id = "permutation-test"
@@ -377,6 +422,7 @@ example = "paired-t-test-by-hand"
 [concepts.relations]
 computed-from = ["per-query-differences"]
 close-to = ["https://rollingedition.com/concepts/llm-evaluation/standard-error-of-the-proportion"]
+prerequisite-of = ["t-distribution"]
 
 [[concepts]]
 id = "t-distribution"
@@ -392,6 +438,7 @@ section = "report-the-size-of-a-gap"
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/artificial-intelligence/interval"]
+computed-from = ["per-query-differences"]
 
 [[concepts]]
 id = "bootstrap"
@@ -460,6 +507,9 @@ definition = "Judging guidelines say what each grade means, how to choose betwee
 section = "write-judging-guidelines"
 example = "print-judging-guidelines"
 
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/llm-evaluation/rubric"]
+
 [[concepts]]
 id = "observed-agreement"
 term = "observed agreement"
@@ -469,6 +519,7 @@ example = "kappa-by-hand"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/llm-evaluation/agreement"]
+computed-from = ["grade"]
 
 [[concepts]]
 id = "cohens-kappa"
@@ -516,6 +567,7 @@ example = "llm-confusion-matrix"
 
 [concepts.relations]
 contrasts-with = ["cohens-kappa"]
+computed-from = ["grade"]
 
 [[concepts]]
 id = "concordant-pair"
@@ -547,6 +599,7 @@ example = "kendall-tau-four-rankers"
 [concepts.relations]
 computed-from = ["concordant-pair", "discordant-pair"]
 implemented-by = [{ to = "scipy", versions = ">=1.18" }]
+contrasts-with = ["cohens-kappa"]
 
 [[concepts]]
 id = "prediction-powered-inference"
@@ -564,6 +617,7 @@ section = "lexical-retrieval"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/artificial-intelligence/lexical-retrieval"]
+prerequisite-of = ["hybrid-retrieval"]
 
 [[concepts]]
 id = "token"
@@ -582,6 +636,9 @@ definition = "stop words, very common words such as `the` and `with`"
 section = "split-text-into-terms"
 example = "tokenize-product-text"
 
+[concepts.relations]
+broader = ["token"]
+
 [[concepts]]
 id = "term"
 term = "term"
@@ -591,6 +648,7 @@ example = "tokenize-product-text"
 
 [concepts.relations]
 part-of = ["vocabulary"]
+prerequisite-of = ["inverted-index"]
 
 [[concepts]]
 id = "vocabulary"
@@ -606,6 +664,9 @@ definition = "a probe query: one written for this chapter to test a behaviour, n
 section = "split-text-into-terms"
 example = "tokenize-product-text"
 
+[concepts.relations]
+contrasts-with = ["judgment"]
+
 [[concepts]]
 id = "inverted-index"
 term = "inverted index"
@@ -613,6 +674,10 @@ definition = "An inverted index turns the texts around: for each term, it keeps 
 section = "build-an-inverted-index"
 example = "inverted-index-by-hand"
 wikidata = "Q1671754"
+
+[concepts.relations]
+part-of = ["lexical-retrieval"]
+prerequisite-of = ["learned-sparse-retrieval"]
 
 [[concepts]]
 id = "postings"
@@ -668,6 +733,7 @@ example = "tf-idf-by-hand"
 [concepts.relations]
 computed-from = ["term-frequency", "inverse-document-frequency"]
 contrasts-with = ["bm25"]
+part-of = ["lexical-retrieval"]
 
 [[concepts]]
 id = "saturation"
@@ -737,12 +803,18 @@ definition = "a catalog often keeps facts about a product as structured attribut
 section = "index-attributes-as-a-field"
 example = "add-attributes-field"
 
+[concepts.relations]
+part-of = ["field"]
+
 [[concepts]]
 id = "phrase-match"
 term = "phrase match"
 definition = "A phrase match needs the terms next to each other and in order"
 section = "match-phrases-with-positions"
 example = "phrase-positions-by-hand"
+
+[concepts.relations]
+contrasts-with = ["bm25"]
 
 [[concepts]]
 id = "positional-index"
@@ -753,6 +825,7 @@ example = "phrase-positions-by-hand"
 
 [concepts.relations]
 prerequisite-of = ["phrase-match"]
+contrasts-with = ["inverted-index"]
 
 [[concepts]]
 id = "encoder"
@@ -761,7 +834,7 @@ definition = "The model that computes an embedding is an encoder, trained so tha
 section = "turn-text-into-embeddings"
 
 [concepts.relations]
-prerequisite-of = ["bi-encoder"]
+prerequisite-of = ["bi-encoder", "semantic-search/embedding"]
 
 [[concepts]]
 id = "dimension"
@@ -772,6 +845,7 @@ example = "inspect-recorded-embeddings"
 
 [concepts.relations]
 part-of = ["semantic-search/embedding"]
+prerequisite-of = ["matryoshka-training"]
 
 [[concepts]]
 id = "bi-encoder"
@@ -793,6 +867,7 @@ example = "inspect-recorded-embeddings"
 [concepts.relations]
 contrasts-with = ["search-and-recommendation/term"]
 same-as = ["https://rollingedition.com/concepts/natural-language-processing/token", "https://rollingedition.com/concepts/large-language-models/token"]
+prerequisite-of = ["search-and-recommendation/late-interaction"]
 
 [[concepts]]
 id = "cosine-similarity"
@@ -822,6 +897,9 @@ term = "normalizing"
 definition = "Scaling every vector to length 1, called normalizing"
 section = "compare-with-cosine-similarity"
 example = "cosine-by-hand"
+
+[concepts.relations]
+computed-from = ["semantic-search/embedding", "https://rollingedition.com/concepts/artificial-intelligence/vector-length"]
 
 [[concepts]]
 id = "nearest-neighbour-search"
@@ -969,6 +1047,7 @@ example = "raw-scores-versus-min-max"
 
 [concepts.relations]
 prerequisite-of = ["convex-combination"]
+computed-from = ["bm25", "semantic-retrieval"]
 
 [[concepts]]
 id = "reciprocal-rank-fusion"
@@ -1065,6 +1144,9 @@ formula = "correction(t) = argmax over candidates c of  P(c) × P(t | c)"
 section = "correct-spelling-from-catalog"
 example = "catalog-spelling-corrector"
 
+[concepts.relations]
+part-of = ["query-understanding"]
+
 [[concepts]]
 id = "edit-distance"
 term = "edit distance"
@@ -1082,6 +1164,9 @@ definition = "The lexicon, the list of words that count as correct, decides what
 section = "correct-spelling-from-catalog"
 example = "catalog-spelling-corrector"
 
+[concepts.relations]
+part-of = ["noisy-channel-model"]
+
 [[concepts]]
 id = "real-word-error"
 term = "real-word error"
@@ -1097,12 +1182,19 @@ definition = "Normalization maps the different ways of writing one thing to a si
 section = "normalize-units"
 example = "normalize-units-both-sides"
 
+[concepts.relations]
+part-of = ["query-understanding"]
+
 [[concepts]]
 id = "query-expansion"
 term = "query expansion"
 definition = "Query expansion adds terms to a query so that it can match products that use other words for the same thing."
 section = "expand-with-synonyms"
 example = "synonym-expansion-train-and-test"
+
+[concepts.relations]
+contrasts-with = ["stemming", "learned-sparse-retrieval"]
+prerequisite-of = ["query-drift"]
 
 [[concepts]]
 id = "query-drift"
@@ -1126,6 +1218,9 @@ term = "query classification"
 definition = "Query classification assigns a query to a class in the store's taxonomy"
 section = "classify-queries-from-products"
 example = "query-classes-by-hand"
+
+[concepts.relations]
+prerequisite-of = ["filter", "boost"]
 
 [[concepts]]
 id = "naive-bayes"
@@ -1173,7 +1268,7 @@ example = "hyde-train-and-test"
 
 [concepts.relations]
 contrasts-with = ["query-rewriting"]
-computed-from = ["hypothetical-document"]
+computed-from = ["hypothetical-document", "semantic-search/embedding"]
 
 [[concepts]]
 id = "hypothetical-document"
@@ -1188,6 +1283,9 @@ term = "relevance feedback"
 definition = "Relevance feedback improves a query from judgments of its first results"
 section = "hyde-hypothetical-products"
 
+[concepts.relations]
+computed-from = ["judgment"]
+
 [[concepts]]
 id = "standalone-query"
 term = "standalone query"
@@ -1201,6 +1299,9 @@ term = "conversational query rewriting"
 definition = "Conversational query rewriting turns a context-dependent question into a self-contained one with the same answer"
 section = "standalone-follow-ups"
 example = "follow-up-refinements"
+
+[concepts.relations]
+broader = ["query-rewriting"]
 
 [[concepts]]
 id = "feature"
@@ -1251,7 +1352,7 @@ section = "learn-from-pairs"
 example = "lambdas-for-one-query"
 
 [concepts.relations]
-computed-from = ["feature"]
+computed-from = ["feature", "judgment"]
 
 [[concepts]]
 id = "pointwise-model"
@@ -1288,7 +1389,8 @@ definition = "gradient-boosted trees, which add small decision trees one at a ti
 section = "learn-from-pairs"
 
 [concepts.relations]
-prerequisite-of = ["lambdamart"]
+prerequisite-of = ["lambdamart", "early-stopping"]
+computed-from = ["https://rollingedition.com/concepts/supervised-learning/decision-tree"]
 
 [[concepts]]
 id = "lambdamart"
@@ -1330,6 +1432,7 @@ applies_to = ["lightgbm"]
 
 [concepts.relations]
 implemented-by = [{ to = "lightgbm", versions = ">=4.0" }]
+computed-from = ["gradient-boosted-trees"]
 
 [[concepts]]
 id = "pointwise-llm-reranking"
@@ -1359,6 +1462,7 @@ example = "llm-listwise-rerank"
 
 [concepts.relations]
 broader = ["reranking"]
+prerequisite-of = ["positional-bias"]
 
 [[concepts]]
 id = "sliding-window"
@@ -1378,6 +1482,7 @@ example = "listwise-position-bias"
 
 [concepts.relations]
 contrasts-with = ["position-bias"]
+measured-from = ["kendalls-tau"]
 
 [[concepts]]
 id = "rerank-depth"
@@ -1385,6 +1490,9 @@ term = "rerank depth"
 definition = "the rerank depth, how many products the reranker reads per query, is a budget decision"
 section = "rerank-depth-from-budget"
 example = "rerank-depth-on-train"
+
+[concepts.relations]
+part-of = ["reranking"]
 
 [[concepts]]
 id = "distillation"
@@ -1405,6 +1513,7 @@ example = "distilled-ranker-on-test"
 
 [concepts.relations]
 part-of = ["distillation"]
+computed-from = ["teacher-model"]
 
 [[concepts]]
 id = "teacher-model"
@@ -1427,6 +1536,7 @@ example = "agent-searches-in-traces"
 [concepts.relations]
 broader = ["large-language-model"]
 close-to = ["https://rollingedition.com/concepts/ai-agents/agent"]
+contrasts-with = ["retrieval-augmented-generation"]
 
 [[concepts]]
 id = "retrieval-augmented-generation"
@@ -1443,6 +1553,10 @@ definition = "The retrieved text goes into the prompt, the input the model reads
 section = "put-retrieved-products-in-the-prompt"
 example = "catalog-against-the-context"
 
+[concepts.relations]
+part-of = ["retrieval-augmented-generation"]
+close-to = ["https://rollingedition.com/concepts/prompt-engineering/context"]
+
 [[concepts]]
 id = "context"
 term = "context"
@@ -1453,6 +1567,7 @@ example = "catalog-against-the-context"
 
 [concepts.relations]
 part-of = ["search-and-recommendation/prompt"]
+prerequisite-of = ["search-and-recommendation/grounding"]
 
 [[concepts]]
 id = "context-window"
@@ -1461,12 +1576,18 @@ definition = "A model's context window is the most tokens it can hold at once, i
 section = "put-retrieved-products-in-the-prompt"
 example = "catalog-against-the-context"
 
+[concepts.relations]
+measured-from = ["semantic-search/token"]
+
 [[concepts]]
 id = "distractor"
 term = "distractor"
 aliases = ["distractors"]
 definition = "Products that look right but aren't are distractors"
 section = "retrieval-bounds-the-answer"
+
+[concepts.relations]
+part-of = ["retrieval-augmented-generation/context"]
 
 [[concepts]]
 id = "citation"
@@ -1489,6 +1610,7 @@ example = "citations-inside-the-context"
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/retrieval-augmented-generation/grounded"]
+measured-from = ["citation"]
 
 [[concepts]]
 id = "attribution"
@@ -1498,6 +1620,7 @@ section = "check-citations-against-context"
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/retrieval-augmented-generation/citation-accuracy"]
+measured-from = ["citation"]
 
 [[concepts]]
 id = "faithfulness"
@@ -1509,6 +1632,7 @@ example = "faithful-but-partial"
 
 [concepts.relations]
 same-as = ["https://rollingedition.com/concepts/retrieval-augmented-generation/faithfulness"]
+measured-from = ["retrieval-augmented-generation/context"]
 
 [[concepts]]
 id = "context-precision"
@@ -1522,6 +1646,8 @@ example = "context-measures-by-hand"
 [concepts.relations]
 computed-from = ["precision-at-k"]
 contrasts-with = ["context-recall"]
+measured-from = ["retrieval-augmented-generation/context"]
+close-to = ["https://rollingedition.com/concepts/model-evaluation/average-precision"]
 
 [[concepts]]
 id = "context-recall"
@@ -1530,6 +1656,9 @@ definition = "context recall is the share of a reference answer's claims that th
 section = "measure-the-context"
 example = "context-measures-by-hand"
 
+[concepts.relations]
+measured-from = ["retrieval-augmented-generation/context"]
+
 [[concepts]]
 id = "spearmans-rank-correlation"
 term = "Spearman's rank correlation"
@@ -1537,6 +1666,9 @@ aliases = ["Spearman"]
 definition = "Spearman's rank correlation is the correlation between two measures' ranks rather than their values, 1 when they order the cases the same way and near 0 when the orders are unrelated"
 section = "measure-the-context"
 example = "context-measures-against-answers"
+
+[concepts.relations]
+implemented-by = [{ to = "scipy", versions = ">=1.18" }]
 
 [[concepts]]
 id = "retrievable-unit"
@@ -1585,6 +1717,9 @@ term = "agent loop"
 definition = "In the agent loop, the program runs each tool call, sends back the result, and the model decides what to do next."
 section = "read-agent-searches"
 example = "agent-searches-in-traces"
+
+[concepts.relations]
+part-of = ["agent"]
 
 [[concepts]]
 id = "trace"
@@ -1638,7 +1773,7 @@ example = "urisk-of-two-candidates"
 
 [concepts.relations]
 broader = ["risk-sensitive-evaluation"]
-computed-from = ["baseline", "candidate-ranker"]
+computed-from = ["baseline", "candidate-ranker", "per-query-differences"]
 
 [[concepts]]
 id = "sensitivity-check"
@@ -1648,7 +1783,7 @@ section = "judge-new-results"
 example = "unjudged-score-range"
 
 [concepts.relations]
-computed-from = ["unjudged"]
+computed-from = ["unjudged", "run"]
 
 [[concepts]]
 id = "ab-test"
@@ -1657,6 +1792,9 @@ aliases = ["A/B tests", "controlled experiment"]
 definition = "An A/B test, or controlled experiment, assigns users at random to the current system or to the change, and compares a metric chosen before the test starts"
 section = "run-an-ab-test"
 example = "aa-tests-with-peeking"
+
+[concepts.relations]
+prerequisite-of = ["sample-ratio-mismatch", "peeking"]
 
 [[concepts]]
 id = "control"
@@ -1691,6 +1829,9 @@ term = "peeking"
 definition = "Stopping a test the moment it looks significant, called peeking"
 section = "run-an-ab-test"
 example = "aa-tests-with-peeking"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/experimentation/peeking"]
 
 [[concepts]]
 id = "sample-ratio-mismatch"
