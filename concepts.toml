@@ -108,7 +108,7 @@ broader = ["https://rollingedition.com/concepts/artificial-intelligence/vector"]
 [[concepts]]
 id = "reranking"
 term = "reranking"
-definition = "Reranking reorders a short list from retrieval with a slower model, one that can afford to look at the query and each product together because it only sees a few dozen products."
+definition = "Reranking, in search, is reordering the short list of results that a fast first stage has retrieved, with a slower model that looks more closely at each one. That model would be too slow or costly to run on the whole collection."
 section = "rerank-with-cross-encoder"
 example = "cross-encoder-rerank"
 
@@ -213,14 +213,14 @@ computed-from = ["search-and-recommendation/grade"]
 [[concepts]]
 id = "position-bias"
 term = "position bias"
-definition = "position bias: people click higher-ranked results more, whatever their relevance, partly because they look at them first and partly because they trust the ranking."
+definition = "Position bias is people's tendency to click higher-ranked search results more, whatever their relevance, partly because they look at those first and partly because they trust the ranking. A result can therefore get more clicks than a better one below it."
 section = "clicks-are-not-judgments"
 example = "cascade-clicks"
 
 [[concepts]]
 id = "cascade-model"
 term = "cascade model"
-definition = "In the cascade model, users read results from top to bottom and leave at the first worthwhile document"
+definition = "The cascade model is a model of how people click search results: they read from the top, click the first result that seems worthwhile and leave, so they never see what is below it. A result's clicks then depend on the results above it."
 section = "clicks-are-not-judgments"
 example = "cascade-clicks"
 
@@ -230,7 +230,7 @@ broader = ["click-model"]
 [[concepts]]
 id = "presentation-bias"
 term = "presentation bias"
-definition = "Presentation bias goes beyond position: clicks depend on how a result is shown, not only on where."
+definition = "Presentation bias is the effect that a search result's appearance, apart from its position, has on how often people click it, whatever its relevance. An attractive title, for example, can bring a result more clicks than its relevance alone would."
 section = "clicks-are-not-judgments"
 
 [concepts.relations]
@@ -282,7 +282,7 @@ computed-from = ["ranking"]
 id = "precision-at-k"
 term = "Precision at k"
 aliases = ["precision@k", "precision@10"]
-definition = "Precision at k, written precision@k, is the share of the top k results that are relevant."
+definition = "Precision at k, written precision@k, is the number of relevant results among a search's top k, divided by k. A precision@10 of 0.6 means that six of the top ten results are relevant, whatever their order."
 section = "count-relevant-in-top-k"
 example = "precision-recall-by-hand"
 
@@ -305,7 +305,7 @@ measured-from = ["judgment"]
 id = "reciprocal-rank"
 term = "Reciprocal rank"
 aliases = ["RR"]
-definition = "Reciprocal rank (RR) scores a query as 1 divided by the position of the first relevant result, or 0 if there is none"
+definition = "Reciprocal rank (RR) is a score for the results of one query: 1 divided by the position of the first relevant result, or 0 if there is none. It is 1 when the top result is relevant, and 0.5 when the first relevant result comes second."
 section = "score-the-first-relevant-result"
 example = "reciprocal-rank-by-hand"
 
@@ -327,7 +327,7 @@ computed-from = ["reciprocal-rank"]
 id = "dcg"
 term = "Discounted cumulative gain"
 aliases = ["DCG", "DCG@k"]
-definition = "Each result contributes its grade as a gain, shrunk by a discount that grows with its position, and the sum is the discounted cumulative gain (DCG)."
+definition = "Discounted cumulative gain (DCG) is a score for a search ranking: the sum of its results' gains, numbers for how relevant each one is, with each gain divided by a discount that grows with its position. A result therefore counts for less the lower it sits."
 formula = "DCG@k  = sum over positions i from 1 to k of  grade(i) / log2(i + 1)"
 section = "build-ndcg-from-dcg"
 example = "ndcg-from-scratch"
@@ -352,7 +352,7 @@ contrasts-with = ["precision-at-k", "reciprocal-rank"]
 [[concepts]]
 id = "per-query-differences"
 term = "per-query differences"
-definition = "per-query differences: one number per query, the new ranker's score minus the old one's"
+definition = "Per-query differences compare two search systems one query at a time: for each query, the new system's score minus the old one's. They show which queries got better and which got worse, which a comparison of the two averages hides."
 section = "read-per-query-differences"
 example = "per-query-hybrid-versus-bm25"
 
@@ -381,7 +381,7 @@ prerequisite-of = ["significance-test", "p-value", "aa-test"]
 [[concepts]]
 id = "p-value"
 term = "p-value"
-definition = "p-value: the probability, under the null hypothesis, of a gap at least as large as the one you measured"
+definition = "A p-value is the probability, if there were no real difference and the test's assumptions held, of measuring a difference at least as large as the one seen. A small one means that chance alone would rarely produce such a result."
 section = "permutation-test-on-queries"
 example = "permutation-test-by-hand"
 
@@ -415,7 +415,7 @@ implemented-by = [{ to = "scipy", versions = ">=1.18" }]
 [[concepts]]
 id = "standard-error"
 term = "standard error"
-definition = "A standard error is the standard deviation of an estimate across repeated samples: how far it would typically move if you collected the data again. For a mean, it's the standard deviation of the values divided by the square root of their number."
+definition = "A standard error is the standard deviation of an estimate across repeated samples: how far one estimate typically lands from the average of them all. For a mean of independent values, it's the standard deviation of the values divided by the square root of their number."
 section = "paired-t-test-on-queries"
 example = "paired-t-test-by-hand"
 
@@ -465,7 +465,7 @@ same-as = ["https://rollingedition.com/concepts/artificial-intelligence/percenti
 [[concepts]]
 id = "effect-size"
 term = "effect size"
-definition = "The effect size of a paired comparison is the mean difference divided by the standard deviation of the differences"
+definition = "An effect size is a number for how large a difference is, not for how strong the evidence of it is. One kind, for two systems scored on the same items, is the mean difference divided by the standard deviation of the differences."
 section = "report-the-size-of-a-gap"
 example = "bootstrap-interval-by-hand"
 
@@ -503,7 +503,7 @@ close-to = ["https://rollingedition.com/concepts/llm-evaluation/judge"]
 [[concepts]]
 id = "judging-guidelines"
 term = "Judging guidelines"
-definition = "Judging guidelines say what each grade means, how to choose between grades, and what to do with the cases that fall between them."
+definition = "Judging guidelines are the written instructions that tell a person or a language model how to grade search results: what each grade means, how to choose between grades, and what to do with the cases that fall between them."
 section = "write-judging-guidelines"
 example = "print-judging-guidelines"
 
@@ -513,7 +513,7 @@ close-to = ["https://rollingedition.com/concepts/llm-evaluation/rubric"]
 [[concepts]]
 id = "observed-agreement"
 term = "observed agreement"
-definition = "The share of pairs on which two judges give the same grade, the observed agreement"
+definition = "Observed agreement is the share of items on which two judges give the same label, such as relevant or not relevant. It includes matches that would happen by chance, which measures such as Cohen's kappa correct for."
 section = "agreement-beyond-chance"
 example = "kappa-by-hand"
 
@@ -525,7 +525,7 @@ computed-from = ["grade"]
 id = "cohens-kappa"
 term = "Cohen's kappa"
 aliases = ["kappa"]
-definition = "Cohen's kappa corrects the observed agreement for chance by comparing it with the agreement expected if each judge kept its own label shares but chose independently of the other."
+definition = "Cohen's kappa is a measure of how far two raters agree beyond chance: 1 is full agreement and 0 is what chance would give. Chance is worked out from how often each rater uses each label."
 formula = "kappa    = (observed - expected) / (1 - expected)"
 section = "agreement-beyond-chance"
 example = "kappa-by-hand"
@@ -738,7 +738,7 @@ part-of = ["lexical-retrieval"]
 [[concepts]]
 id = "saturation"
 term = "saturation"
-definition = "With saturation, each repeat of a term adds less than the one before, and no number of repeats can push the term's contribution past a ceiling"
+definition = "Saturation, in keyword search, means that each repeat of a query word in a document adds less to its score than the one before, up to a fixed maximum. It limits how much a document can gain by repeating a word."
 section = "bm25-from-scratch"
 example = "bm25-by-hand"
 
@@ -748,7 +748,7 @@ part-of = ["bm25"]
 [[concepts]]
 id = "length-normalization"
 term = "length normalization"
-definition = "With length normalization, a text longer than average, which has more chances to contain any term, gets its term frequencies discounted, and a shorter one gets them raised."
+definition = "Length normalization, in keyword search, is counting each occurrence of a word for less in a long document than in a short one. Without it, long documents would have an advantage, because they have more chances to contain any word."
 section = "bm25-from-scratch"
 example = "bm25-by-hand"
 
@@ -758,7 +758,7 @@ part-of = ["bm25"]
 [[concepts]]
 id = "stemming"
 term = "Stemming"
-definition = "Stemming cuts common endings off words, so that the forms of a word share one term"
+definition = "Stemming is cutting common endings off words, so that forms such as `floats` and `floating` become one search term, `float`, and match each other. It can also merge words with different meanings, such as `molding` and `mold`."
 section = "stem-word-forms"
 example = "stemmer-merges-word-forms"
 
@@ -809,7 +809,7 @@ part-of = ["field"]
 [[concepts]]
 id = "phrase-match"
 term = "phrase match"
-definition = "A phrase match needs the terms next to each other and in order"
+definition = "A phrase match, in search, is one in which a document contains the query's words next to each other and in the same order. As a phrase, `barn door` matches `sliding barn door` but not `door for a barn`."
 section = "match-phrases-with-positions"
 example = "phrase-positions-by-hand"
 
@@ -830,7 +830,7 @@ contrasts-with = ["inverted-index"]
 [[concepts]]
 id = "encoder"
 term = "encoder"
-definition = "The model that computes an embedding is an encoder, trained so that texts with similar meanings get vectors that point in similar directions, whether or not they share words."
+definition = "An encoder, in semantic search, is a model that turns a text into an embedding, a vector of numbers that stands for its meaning. It's trained so that texts with similar meanings get vectors that point in similar directions, whether or not they share words."
 section = "turn-text-into-embeddings"
 
 [concepts.relations]
@@ -873,7 +873,7 @@ prerequisite-of = ["search-and-recommendation/late-interaction"]
 id = "cosine-similarity"
 term = "Cosine similarity"
 aliases = ["cosine"]
-definition = "Cosine similarity is the cosine of the angle between two vectors: 1 when they point the same way, 0 at right angles and −1 when they point in opposite directions."
+definition = "Cosine similarity measures how alike two vectors are by the cosine of the angle between them: 1 when they point the same way, 0 at right angles and −1 when they point in opposite directions. It's often used to compare texts that have been turned into vectors."
 formula = "cosine(q, d) = dot(q, d) / (length(q) × length(d))"
 section = "compare-with-cosine-similarity"
 example = "cosine-by-hand"
@@ -886,7 +886,7 @@ same-as = ["https://rollingedition.com/concepts/artificial-intelligence/cosine-s
 [[concepts]]
 id = "dot-product"
 term = "dot product"
-definition = "The dot product multiplies two vectors number by number and adds up the results, so it equals the cosine times both lengths."
+definition = "The dot product of two vectors is the number you get by multiplying them number by number and adding up the results. It depends on the vectors' lengths as well as their directions: it equals the cosine of the angle between them times both lengths."
 formula = "dot(q, d)    = q1 × d1 + q2 × d2 + ... + qn × dn"
 section = "compare-with-cosine-similarity"
 example = "cosine-by-hand"
@@ -894,7 +894,7 @@ example = "cosine-by-hand"
 [[concepts]]
 id = "normalizing"
 term = "normalizing"
-definition = "Scaling every vector to length 1, called normalizing"
+definition = "Normalizing a vector is scaling it to length 1 without changing its direction, by dividing each of its numbers by the vector's length. For two normalized vectors, the dot product and the cosine similarity are the same number."
 section = "compare-with-cosine-similarity"
 example = "cosine-by-hand"
 
@@ -923,7 +923,7 @@ implemented-by = [{ to = "numpy", versions = ">=2.0" }, { to = "faiss-cpu", vers
 id = "approximate-nearest-neighbour-index"
 term = "approximate nearest-neighbour index"
 aliases = ["ANN", "ANN index"]
-definition = "When exact search costs too much, an approximate nearest-neighbour (ANN) index skips most of its comparisons, and in return may miss some of the true nearest neighbours."
+definition = "An approximate nearest-neighbour (ANN) index is a data structure for finding the vectors closest to a given one while comparing it with only some of those in the collection. That saves work in a large collection, but it may miss some of the true closest vectors."
 section = "hnsw-recall-for-speed"
 example = "hnsw-efsearch-sweep"
 
@@ -935,7 +935,7 @@ contrasts-with = ["exact-search"]
 id = "recall-at-k-against-exact-search"
 term = "recall@k against exact search"
 aliases = ["recall against exact search"]
-definition = "An ANN index's quality is its recall@k against exact search: the share of exact search's top k that it also returns."
+definition = "Recall@k against exact search is the share of a query's k closest vectors, as found by comparing it with every vector, that an approximate search also returns. A value of 1 means that the approximate search missed none of them."
 section = "hnsw-recall-for-speed"
 example = "hnsw-efsearch-sweep"
 
@@ -959,14 +959,14 @@ implemented-by = [{ to = "faiss-cpu", versions = ">=1.15" }]
 id = "matryoshka-training"
 term = "Matryoshka training"
 aliases = ["Matryoshka"]
-definition = "Matryoshka training teaches a model to put the most useful information in its first dimensions, so that the start of a vector works as a smaller embedding on its own."
+definition = "Matryoshka training is a way of training an embedding model so that the first numbers of each vector carry the most useful information. A vector can then be cut short to save space, and its start still works as an embedding, usually a slightly less accurate one."
 section = "truncate-dimensions-test-loss"
 example = "truncate-embeddings"
 
 [[concepts]]
 id = "blend"
 term = "blend"
-definition = "blends, ways to fuse a lexical and a semantic ranking with a weight that sets how much each counts"
+definition = "In this book, a blend is a way to merge two rankings for a query, one from keyword search and one from search by meaning, by adding up their scores or their ranks, with a weight that sets how much each counts."
 section = "hybrid-retrieval"
 example = "tune-blend-weights-on-train"
 
@@ -976,7 +976,7 @@ narrower = ["convex-combination", "weighted-rrf"]
 [[concepts]]
 id = "hybrid-retrieval"
 term = "hybrid retrieval"
-definition = "Hybrid retrieval combines the rankings of a lexical and a semantic retriever into one ranking."
+definition = "Hybrid retrieval is search that combines keyword matching with matching by meaning, usually by running both for a query and merging their rankings into one. It can find documents that either one alone would miss."
 section = "queries-each-retriever-wins"
 example = "fusion-gain-by-winning-retriever"
 
@@ -994,7 +994,7 @@ example = "fusion-gain-by-winning-retriever"
 id = "convex-combination"
 term = "convex combination"
 aliases = ["weighted sum", "CC"]
-definition = "A sum whose weights are non-negative and add up to 1 is a convex combination, or weighted sum."
+definition = "A convex combination is a weighted sum whose weights are zero or more and add up to 1, such as 0.75 times one score plus 0.25 times another. The result always lies between the smallest and the largest of the values it combines."
 section = "normalize-scores-before-adding"
 example = "raw-scores-versus-min-max"
 
@@ -1004,7 +1004,7 @@ contrasts-with = ["reciprocal-rank-fusion"]
 [[concepts]]
 id = "score-normalization"
 term = "score normalization"
-definition = "Score normalization rescales each retriever's scores for each query before adding them."
+definition = "Score normalization, in search, is rescaling the scores that different search methods give, so that they share a common scale, such as 0 to 1, before they're combined. Without it, a method whose scores spread widely can outweigh the rest in the combined ranking."
 section = "normalize-scores-before-adding"
 example = "raw-scores-versus-min-max"
 
@@ -1129,7 +1129,7 @@ part-of = ["colbert"]
 [[concepts]]
 id = "query-understanding"
 term = "query understanding"
-definition = "Query understanding is everything a search system does to a query before retrieval"
+definition = "Query understanding is the work a search system does on a query before it looks for results, such as correcting spelling, adding synonyms or predicting a category, so that the search matches what the person meant, not only what they typed."
 section = "understanding-queries"
 
 [concepts.relations]
@@ -1139,7 +1139,7 @@ narrower = ["query-expansion", "query-classification", "query-rewriting"]
 id = "noisy-channel-model"
 term = "noisy channel model"
 aliases = ["noisy channel"]
-definition = "The classic corrector is the noisy channel model: for a typed word t, choose the correction c that maximizes P(c) × P(t | c)"
+definition = "The noisy channel model is a way to correct spelling that weighs two probabilities for each possible correction: how common the word is, and how likely someone who meant it is to type what was typed. It picks the word with the highest product of the two."
 formula = "correction(t) = argmax over candidates c of  P(c) × P(t | c)"
 section = "correct-spelling-from-catalog"
 example = "catalog-spelling-corrector"
@@ -1150,7 +1150,7 @@ part-of = ["query-understanding"]
 [[concepts]]
 id = "edit-distance"
 term = "edit distance"
-definition = "The number of insertions, deletions and replacements that turn one string into another is their edit distance"
+definition = "Edit distance is the smallest number of single-character insertions, deletions and replacements that turn one string into another, so `tye` and `tie` are one apart. Spelling correctors use it to find real words close to a typed one."
 section = "correct-spelling-from-catalog"
 example = "catalog-spelling-corrector"
 
@@ -1170,7 +1170,7 @@ part-of = ["noisy-channel-model"]
 [[concepts]]
 id = "real-word-error"
 term = "real-word error"
-definition = "real-word error, a typo in which every word is spelled right, as in \"flew form Heathrow\""
+definition = "A real-word error is a typing or spelling mistake that produces another correct word, such as `form` for `from`. A spelling checker that compares each word with a list misses it, because the word is on the list."
 section = "correct-spelling-from-catalog"
 example = "spelling-context-counts"
 
@@ -1188,7 +1188,7 @@ part-of = ["query-understanding"]
 [[concepts]]
 id = "query-expansion"
 term = "query expansion"
-definition = "Query expansion adds terms to a query so that it can match products that use other words for the same thing."
+definition = "Query expansion is adding terms to a search query, such as synonyms, so that it can match documents that use other words for the same thing."
 section = "expand-with-synonyms"
 example = "synonym-expansion-train-and-test"
 
@@ -1206,7 +1206,7 @@ example = "synonym-expansion-train-and-test"
 [[concepts]]
 id = "pseudo-relevance-feedback"
 term = "pseudo-relevance feedback"
-definition = "Pseudo-relevance feedback assumes the top results are relevant and adds their terms to the query"
+definition = "Pseudo-relevance feedback is a way to expand a search query automatically: run it, assume that the top results are relevant, add words from them to the query and search again. If those results are off topic, the added words pull the search further from what was meant."
 section = "expand-with-synonyms"
 
 [concepts.relations]
@@ -1253,7 +1253,7 @@ contrasts-with = ["filter"]
 [[concepts]]
 id = "query-rewriting"
 term = "query rewriting"
-definition = "Query rewriting replaces the query with a text written to retrieve better."
+definition = "Query rewriting is replacing a search query with another wording that is meant to retrieve better results, such as a fuller or more standard way of saying the same thing. The new wording can also lose or change something the person asked for."
 section = "rewrite-queries-with-llm"
 example = "llm-rewrites-on-train"
 
@@ -1280,7 +1280,7 @@ example = "hyde-train-and-test"
 [[concepts]]
 id = "relevance-feedback"
 term = "relevance feedback"
-definition = "Relevance feedback improves a query from judgments of its first results"
+definition = "Relevance feedback is a way to improve a search from judgments of its top results: someone marks which ones are relevant, the query is changed to be more like those, and the search runs again."
 section = "hyde-hypothetical-products"
 
 [concepts.relations]
@@ -1296,7 +1296,7 @@ example = "follow-up-refinements"
 [[concepts]]
 id = "conversational-query-rewriting"
 term = "conversational query rewriting"
-definition = "Conversational query rewriting turns a context-dependent question into a self-contained one with the same answer"
+definition = "Conversational query rewriting is turning a message that depends on earlier ones in a conversation into a query that means the same by itself. Search needs it because a search engine sees only the query it's given, not the conversation."
 section = "standalone-follow-ups"
 example = "follow-up-refinements"
 
@@ -1347,7 +1347,7 @@ example = "ranking-features-by-grade"
 [[concepts]]
 id = "learning-to-rank"
 term = "learning to rank"
-definition = "Learning to rank trains a model on judged queries to order candidates by their features."
+definition = "Learning to rank is training a model to order search results, using queries whose results' relevance is known, from people's judgments or from clicks. The model learns to combine signals about a result, such as how well its text matches the query and how popular it is."
 section = "learn-from-pairs"
 example = "lambdas-for-one-query"
 
@@ -1376,7 +1376,7 @@ broader = ["learning-to-rank"]
 [[concepts]]
 id = "listwise-model"
 term = "listwise model"
-definition = "A listwise model learns from a loss on a query's whole ranking."
+definition = "A listwise model is a ranking model trained on whole lists: it learns from how good the full ranking of a query's results is, instead of from one result or one pair of results at a time."
 section = "learn-from-pairs"
 
 [concepts.relations]
@@ -1385,7 +1385,7 @@ broader = ["learning-to-rank"]
 [[concepts]]
 id = "gradient-boosted-trees"
 term = "gradient-boosted trees"
-definition = "gradient-boosted trees, which add small decision trees one at a time, each fitted to the gradients of the loss at the scores the trees before it give"
+definition = "Gradient-boosted trees are a model made of many small decision trees, added one at a time, each trained to reduce the error that the trees before it leave. The model's prediction is the sum of what its trees give."
 section = "learn-from-pairs"
 
 [concepts.relations]
@@ -1456,7 +1456,7 @@ broader = ["reranking"]
 [[concepts]]
 id = "listwise-llm-reranking"
 term = "listwise LLM reranking"
-definition = "Listwise, an LLM orders a whole list in one answer"
+definition = "Listwise LLM reranking is a way to order search results by showing a language model a list of them in one prompt and asking for the whole order at once. It needs few calls, but the answer can change with the order in which the results are shown."
 section = "llm-pointwise-reranking"
 example = "llm-listwise-rerank"
 
@@ -1497,7 +1497,7 @@ part-of = ["reranking"]
 [[concepts]]
 id = "distillation"
 term = "distillation"
-definition = "Distillation trains a small model, the student, to imitate a large model, the teacher."
+definition = "Distillation is a way of training a small model, the student, on the outputs of a larger one, the teacher. The small model learns to answer much as the large one does, and costs less to run."
 section = "distill-the-cross-encoder"
 example = "distilled-ranker-on-test"
 
@@ -1572,7 +1572,7 @@ prerequisite-of = ["search-and-recommendation/grounding"]
 [[concepts]]
 id = "context-window"
 term = "context window"
-definition = "A model's context window is the most tokens it can hold at once, its prompt and its answer together, a fixed number of the word pieces in its own vocabulary."
+definition = "A context window is the most text that a language model can work with at once, counted in tokens, the words and pieces of words it reads, with the prompt and the answer together. Anything that doesn't fit has to be shortened or left out."
 section = "put-retrieved-products-in-the-prompt"
 example = "catalog-against-the-context"
 
@@ -1615,7 +1615,7 @@ measured-from = ["citation"]
 [[concepts]]
 id = "attribution"
 term = "attribution"
-definition = "attribution asks whether a cited source supports the statement it is attached to"
+definition = "Attribution, in an answer written by a language model, is whether each statement is supported by the source cited for it. A citation can point to a real source and still fail, because the source doesn't say what the answer claims."
 section = "check-citations-against-context"
 
 [concepts.relations]
@@ -1626,7 +1626,7 @@ measured-from = ["citation"]
 id = "faithfulness"
 term = "Faithfulness"
 aliases = ["faithful"]
-definition = "Faithfulness is the share of an answer's claims that the context supports."
+definition = "Faithfulness is whether the claims in a generated answer are supported by the context the model was given. It's often scored as the share of claims supported, and it says nothing about whether that context was itself right."
 section = "check-citation-support"
 example = "faithful-but-partial"
 
@@ -1652,7 +1652,7 @@ close-to = ["https://rollingedition.com/concepts/model-evaluation/average-precis
 [[concepts]]
 id = "context-recall"
 term = "context recall"
-definition = "context recall is the share of a reference answer's claims that the context supports"
+definition = "Context recall, in retrieval-augmented generation, is a score for the text retrieved to answer a question: the share of a correct reference answer's claims that the text supports. A low score means that the search missed something the answer needs."
 section = "measure-the-context"
 example = "context-measures-by-hand"
 
@@ -1663,7 +1663,7 @@ measured-from = ["retrieval-augmented-generation/context"]
 id = "spearmans-rank-correlation"
 term = "Spearman's rank correlation"
 aliases = ["Spearman"]
-definition = "Spearman's rank correlation is the correlation between two measures' ranks rather than their values, 1 when they order the cases the same way and near 0 when the orders are unrelated"
+definition = "Spearman's rank correlation shows how closely two sets of scores for the same items agree on their order, by comparing ranks rather than values. It is 1 for the same order, −1 for the reverse and near 0 when the orders are unrelated."
 section = "measure-the-context"
 example = "context-measures-against-answers"
 
@@ -1674,7 +1674,7 @@ implemented-by = [{ to = "scipy", versions = ">=1.18" }]
 id = "retrievable-unit"
 term = "retrievable unit"
 aliases = ["retrieval unit"]
-definition = "A retrievable unit is the piece of text that retrieval scores and returns, and that a context holds: a whole document, a passage or a sentence."
+definition = "A retrievable unit is the piece of text that a search system indexes, scores and returns as one result, such as a whole document, a passage or a sentence. Its size sets how much surrounding text comes back with each match."
 section = "choose-the-retrievable-unit"
 example = "retrievable-unit-on-train"
 
@@ -1691,7 +1691,7 @@ section = "choose-the-retrievable-unit"
 id = "tool"
 term = "tool"
 aliases = ["tools"]
-definition = "A tool is a function the program offers the model, described by a name, a description and its parameters."
+definition = "A tool, for a language model, is a function that a program lets the model ask for, described by its name, what it does and the arguments it takes. The model writes the request, and the program decides whether to run it."
 section = "read-agent-searches"
 example = "agent-picks-by-tool"
 
@@ -1703,7 +1703,7 @@ same-as = ["https://rollingedition.com/concepts/ai-agents/tool"]
 id = "tool-call"
 term = "tool call"
 aliases = ["tool calls"]
-definition = "A tool call is the model's request to run a tool with arguments."
+definition = "A tool call is a language model's request to run a named tool, such as a search or a database query, with arguments it has filled in. The program around the model decides whether to allow it, runs the tool and sends back the result."
 section = "read-agent-searches"
 example = "agent-searches-in-traces"
 
@@ -1714,7 +1714,7 @@ same-as = ["https://rollingedition.com/concepts/ai-agents/tool-call"]
 [[concepts]]
 id = "agent-loop"
 term = "agent loop"
-definition = "In the agent loop, the program runs each tool call, sends back the result, and the model decides what to do next."
+definition = "An agent loop is the cycle that runs an AI agent: the language model asks for a tool, the program runs it and sends back the result, and the model decides what to do next, until it gives its final answer."
 section = "read-agent-searches"
 example = "agent-searches-in-traces"
 
@@ -1735,7 +1735,7 @@ same-as = ["https://rollingedition.com/concepts/ai-agents/trace"]
 [[concepts]]
 id = "regression-set"
 term = "regression set"
-definition = "regression set: fixed queries, with judgments, that every change runs against before it ships"
+definition = "A regression set is a fixed set of test cases that every change to a system is run on before it ships, to catch anything that got worse. For a search system, the cases are queries whose results have been judged for relevance."
 section = "diff-runs-per-query"
 example = "diff-semantic-against-bm25"
 
@@ -1789,7 +1789,7 @@ computed-from = ["unjudged", "run"]
 id = "ab-test"
 term = "A/B test"
 aliases = ["A/B tests", "controlled experiment"]
-definition = "An A/B test, or controlled experiment, assigns users at random to the current system or to the change, and compares a metric chosen before the test starts"
+definition = "An A/B test, or controlled experiment, compares two versions of something, such as a web page, by giving each to a random share of the users and measuring the same thing for both. Because the shares are random, a difference larger than chance would explain can be put down to the change."
 section = "run-an-ab-test"
 example = "aa-tests-with-peeking"
 
@@ -1826,7 +1826,7 @@ example = "aa-tests-with-peeking"
 [[concepts]]
 id = "peeking"
 term = "peeking"
-definition = "Stopping a test the moment it looks significant, called peeking"
+definition = "Peeking is checking an experiment's results while it is still running and stopping as soon as they look significant, with a test planned for a single look. Each extra look is another chance to be fooled by noise, so false positives become more common."
 section = "run-an-ab-test"
 example = "aa-tests-with-peeking"
 
@@ -1844,7 +1844,7 @@ section = "run-an-ab-test"
 id = "power"
 term = "power"
 aliases = ["statistical power"]
-definition = "the test's power: the chance that it detects a real change of a given size"
+definition = "Power, in statistics, is the chance that a test detects a real effect of a given size. It grows with the number of independent observations, and a test with low power will often miss an effect that is there."
 section = "size-tests-with-power"
 example = "sample-size-from-power"
 
@@ -1873,6 +1873,6 @@ broader = ["interleaving"]
 id = "click-model"
 term = "click model"
 aliases = ["click models"]
-definition = "A click model is a probabilistic model of how users scan and click a result list, used both to build metrics and to simulate users"
+definition = "A click model is a statistical model of how people scan and click a list of search results: it gives the probability of a click on each one, from such things as its position and its relevance. It's used to estimate relevance from clicks, to simulate users and to build search metrics."
 section = "simulate-interleaving-with-clicks"
 example = "one-simulated-shopper"
