@@ -60,11 +60,13 @@ Unjudged candidates average a cross-encoder score of {{out:ranking-features-by-g
 
 ## Learn a ranking from pairs of products {#learn-from-pairs}
 
-**Learning to rank** trains a model on judged queries to order candidates by their [features](#ranking-features). Its methods fall into three families, pointwise, pairwise and listwise ([Liu, 2009](https://doi.org/10.1561/1500000016)).
+**Learning to rank** is training a model to order search results, using queries whose results' relevance is known, from people's judgments or from clicks. The model learns to combine signals about a result, such as how well its text matches the query and how popular it is. Here the results are each query's candidates, and the signals are their [features](#ranking-features). The field's methods fall into three families, pointwise, pairwise and listwise ([Liu, 2009](https://doi.org/10.1561/1500000016)).
 
 A **pointwise model** is a ranking model that predicts how relevant each result is on its own, as a number or a class, and then sorts by the prediction. Pairwise and listwise models learn from results compared with each other. With the store's judgments, a pointwise model would predict each product's grade, as a regression or a classification.
 
-A **pairwise model** is a ranking model trained on pairs: given two results for the same query, it learns which should rank higher. It needs only relative judgments, not a relevance score for each result. The store's grades supply the pairs, since an exact product should rank above a partial one. A **listwise** model learns from a loss on a query's whole ranking. Liu's 2009 comparison on the LETOR benchmark favoured the listwise approach, though tentatively. The obstacle for all three is the metric: nDCG changes only when two products swap places, so ranking metrics "are everywhere either discontinuous or flat, so gradient descent appears to be problematic" ([Burges, 2010](https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/)).
+A **pairwise model** is a ranking model trained on pairs: given two results for the same query, it learns which should rank higher. It needs only relative judgments, not a relevance score for each result. The store's grades supply the pairs, since an exact product should rank above a partial one.
+
+A **listwise** model is a ranking model trained on whole lists: it learns from how good the full ranking of a query's results is, instead of from one result or one pair of results at a time. Its loss is computed on that whole ranking. Liu's 2009 comparison on the LETOR benchmark favoured the listwise approach, though tentatively. The obstacle for all three is the metric: nDCG changes only when two products swap places, so ranking metrics "are everywhere either discontinuous or flat, so gradient descent appears to be problematic" ([Burges, 2010](https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/)).
 
 RankNet, a pairwise method, works around it with a smooth loss on pairs. For two products where i should rank above j, its gradient is large when the model scores them the wrong way round or nearly level, and small when it already has them well apart. LambdaRank keeps that gradient and multiplies it by how much nDCG would change if the two products swapped places (Burges, 2010, section 4.1). Burges writes the gradient with a minus sign, as the slope of a cost; here a positive λ pushes i up:
 
@@ -75,7 +77,9 @@ RankNet, a pairwise method, works around it with a smooth loss on pairs. For two
 
 A product's total is its λ summed over the pairs where it should rank higher, minus those where it should rank lower. Burges (2010) also reads the λ's as forces, pushing products up and down the list.
 
-**LambdaMART** is a method for training a model to rank search results. It builds decision trees one after another, each correcting the last, and gives a pair of results more weight the more the ranking measure would change if they swapped places. In Burges's terms, it uses LambdaRank's λ as the gradients for **gradient-boosted trees**, which add small decision trees one at a time, each fitted to the gradients of the loss at the scores the trees before it give: "LambdaMART is the boosted tree version of LambdaRank, which is based on RankNet". An ensemble of LambdaMART rankers won Track 1 of the Learning to Rank Challenge that Yahoo ran in 2010 (Burges, 2010).
+**LambdaMART** is a method for training a model to rank search results. It builds decision trees one after another, each correcting the last, and gives a pair of results more weight the more the ranking measure would change if they swapped places. In Burges's terms, "LambdaMART is the boosted tree version of LambdaRank, which is based on RankNet".
+
+**Gradient-boosted trees** are a model made of many small decision trees, added one at a time, each trained to reduce the error that the trees before it leave. The model's prediction is the sum of what its trees give. Each new tree is fitted to the gradients of the loss at the scores the trees before it give, and LambdaMART uses LambdaRank's λ as those gradients. An ensemble of LambdaMART rankers won Track 1 of the Learning to Rank Challenge that Yahoo ran in 2010 (Burges, 2010).
 
 One train query, `outdoor waterproof chest`, shows the arithmetic. Let semantic similarity be the model's scores so far, compute every pair's λ in its top 10 by hand, check each |ΔnDCG| by swapping the pair and recomputing nDCG with `lib.metrics`, and add up the forces:
 
@@ -164,7 +168,9 @@ On the train queries, the same rerank scores {{out:rerank-depth-on-train:depth 2
 
 An LLM can rerank too, in three ways. **Pointwise LLM reranking** is reordering search results by asking a language model to judge each one alone against the query and return a label or a score. The calls can run in parallel, but the model never compares two results directly.
 
-The other two ways do compare them. **Pairwise LLM reranking** is a way to order search results by showing them to a language model two at a time, asking which fits the query better, and combining the answers into a ranking. It usually needs many more calls than judging each result once. **Listwise**, an LLM orders a whole list in one answer ([Qin et al., 2024](https://arxiv.org/abs/2306.17563)).
+The other two ways do compare them. **Pairwise LLM reranking** is a way to order search results by showing them to a language model two at a time, asking which fits the query better, and combining the answers into a ranking. It usually needs many more calls than judging each result once.
+
+**Listwise LLM reranking** is a way to order search results by showing a language model a list of them in one prompt and asking for the whole order at once. It needs few calls, but the answer can change with the order in which the results are shown. Qin et al. compare it with the other two ([Qin et al., 2024](https://arxiv.org/abs/2306.17563)).
 
 This section tries the first. In one study, on eight datasets from BEIR, a collection of retrieval benchmarks used to test models on data they weren't trained for, pointwise prompts did better with graded answers than with yes or no, because "the lack of intermediate relevance label options may cause the LLM to provide noisy or biased answers" ([Zhuang et al., 2024a](https://arxiv.org/abs/2310.14122)).
 
@@ -257,7 +263,7 @@ On test, [the depth-20 rerank](#rerank-semantic-with-cross-encoder) didn't estab
 
 ## Distill the cross-encoder into a small ranker {#distill-the-cross-encoder}
 
-A reranker too slow for [the budget](#rerank-depth-from-budget) can teach a fast one. **Distillation** trains a small model, the student, to imitate a large model, the teacher. Hinton et al. describe it as distilling an ensemble's knowledge into a single model ([Hinton et al., 2015](https://arxiv.org/abs/1503.02531)).
+A reranker too slow for [the budget](#rerank-depth-from-budget) can teach a fast one. **Distillation** is a way of training a small model, the student, on the outputs of a larger one, the teacher. The small model learns to answer much as the large one does, and costs less to run. Hinton et al. describe it as distilling an ensemble's knowledge into a single model ([Hinton et al., 2015](https://arxiv.org/abs/1503.02531)).
 
 A **teacher**, in distillation, is a large model whose outputs a smaller one, the student, is trained to imitate. It can label data that no person has judged. In ranking, its scores become the student's labels, and it can score every candidate. When the two models' scores differ in size, as scores from different architectures often do, the student can learn the margin between two products' scores instead, with a loss called Margin-MSE ([Hofstätter et al., 2020](https://arxiv.org/abs/2010.02666)).
 
