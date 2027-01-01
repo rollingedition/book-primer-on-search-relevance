@@ -5,7 +5,7 @@ context = "search-and-recommendation"
 [[concepts]]
 id = "judgment"
 term = "judgment"
-definition = "A judgment is a person's label for one pair of a query and a product"
+definition = "A judgment is a rating, by a person or a language model, of how relevant one result is to one query. A collection of them lets you score a search system, and compare changes to it, without showing either to users."
 section = "store-data"
 example = "judge-first-results"
 
@@ -16,7 +16,7 @@ part-of = ["regression-set"]
 [[concepts]]
 id = "grade"
 term = "grade"
-definition = "a grade is the number that stands for a judgment's label."
+definition = "A grade, in search evaluation, is the number that stands for how well a result was judged to match a query, for example 2 for an exact match, 1 for a partial one and 0 for an irrelevant one. Measures of ranking quality are computed from these numbers."
 section = "store-data"
 example = "load-the-store"
 
@@ -26,7 +26,7 @@ prerequisite-of = ["judging-guidelines"]
 [[concepts]]
 id = "relevant"
 term = "relevant"
-definition = "In this book, a relevant product is one judged exact for the query, unless a sentence says otherwise."
+definition = "Relevant describes a search result that meets the need behind the query. When judgments have several grades, such as exact, partial and irrelevant, a rule has to say which grades count as relevant."
 section = "store-data"
 example = "judge-first-results"
 
@@ -37,7 +37,7 @@ prerequisite-of = ["precision-at-k", "recall-at-k", "reciprocal-rank"]
 [[concepts]]
 id = "retrieval"
 term = "retrieval"
-definition = "Retrieval finds the products that might match a query, out of the whole catalog."
+definition = "Retrieval is the first stage of search: quickly finding, out of a whole collection, the items that might match a query. It aims not to miss anything relevant, and can leave careful ordering to a later ranking stage."
 section = "rank-with-bm25"
 example = "first-bm25-search"
 
@@ -48,7 +48,7 @@ part-of = ["retrieval-augmented-generation"]
 [[concepts]]
 id = "bm25"
 term = "BM25"
-definition = "BM25 is a lexical scoring function with three parts."
+definition = "BM25 is a scoring function for keyword search. It ranks documents by the query words they contain, giving rarer words more weight, counting each repeat of a word for less, and marking down long documents."
 section = "rank-with-bm25"
 example = "bm25-by-hand"
 wikidata = "Q2068750"
@@ -62,7 +62,7 @@ part-of = ["lexical-retrieval"]
 [[concepts]]
 id = "ranking"
 term = "ranking"
-definition = "Ranking puts the retrieved products in order, best first."
+definition = "Ranking is the step in a search system that puts the retrieved results in order, the most relevant first. The ordered list it produces is called a ranking too."
 section = "rank-with-bm25"
 example = "first-bm25-search"
 
@@ -73,7 +73,7 @@ part-of = ["run"]
 [[concepts]]
 id = "run"
 term = "run"
-definition = "The rankings for every query in a set form a run, written as `{query_id: [product_id, ...]}`, best first."
+definition = "In search evaluation, a run is the full set of rankings one system returns for a fixed set of queries. It's scored against relevance judgments and compared with another system's run."
 section = "score-every-test-query"
 example = "bm25-test-scores"
 
@@ -83,7 +83,7 @@ prerequisite-of = ["evaluation-harness"]
 [[concepts]]
 id = "semantic-retrieval"
 term = "semantic retrieval"
-definition = "Semantic retrieval compares the meanings of the query and the product instead of their words."
+definition = "Semantic retrieval is search that finds documents by meaning instead of shared words, usually by comparing vectors that a model computes for the query and each document. A search for `sofa` can then find a page that only says `couch`."
 section = "search-by-meaning"
 example = "first-semantic-search"
 
@@ -97,7 +97,7 @@ computed-from = ["cosine-similarity"]
 id = "embedding"
 term = "embedding"
 context = "semantic-search"
-definition = "An embedding is a list of numbers, a vector, that a neural network computes for a piece of text."
+definition = "An embedding is a list of numbers, a vector, that a trained model computes for a text or another item, such as an image, so that items with similar meanings get nearby vectors. It lets software compare meanings by measuring how close two vectors are."
 section = "search-by-meaning"
 example = "first-semantic-search"
 
@@ -115,7 +115,7 @@ example = "cross-encoder-rerank"
 [[concepts]]
 id = "cross-encoder"
 term = "cross-encoder"
-definition = "One kind of reranking model is a cross-encoder, which reads the query and the product text together, as one input, and outputs one relevance score for the pair, scoring each pair independently"
+definition = "A cross-encoder is a model that reads a query and a document together, as one input, and outputs one relevance score for the pair. It has to run on every pair at search time, which is too slow for a large collection, so it's used to rerank a short list of results."
 section = "rerank-with-cross-encoder"
 example = "cross-encoder-rerank"
 
@@ -138,7 +138,7 @@ part-of = ["retrieval-augmented-generation"]
 [[concepts]]
 id = "information-need"
 term = "information need"
-definition = "The judge grades the product against the information need behind the query's words, the thing the shopper wanted, not against the words."
+definition = "An information need is what a person wants to find, as opposed to the words they type into a search box. Results are judged against the need, because the words may state it badly."
 section = "relevance-is-a-judgment"
 example = "word-match-versus-judgment"
 
@@ -148,7 +148,7 @@ prerequisite-of = ["judgment"]
 [[concepts]]
 id = "intent"
 term = "intent"
-definition = "A shopper's intent is what they want to do."
+definition = "Intent is what a person is trying to do with a search query, as opposed to the words they typed. The same words can hide different intents: someone searching for a brand may be looking to buy, compare or get support."
 section = "intent-in-product-search"
 
 [concepts.relations]
@@ -157,7 +157,7 @@ prerequisite-of = ["judgment"]
 [[concepts]]
 id = "target-entity"
 term = "target entity"
-definition = "A query names a target entity, the kind of product"
+definition = "A target entity is the kind of thing a search is for, such as shoes in the query `red running shoes`, as opposed to the words that narrow it, such as `red`."
 section = "intent-in-product-search"
 example = "predicted-class-check"
 
@@ -169,7 +169,7 @@ part-of = ["intent"]
 id = "modifier"
 term = "modifier"
 aliases = ["modifiers"]
-definition = "the query's modifiers are the attributes the shopper asked for."
+definition = "A modifier is a word or phrase in a search query that narrows the main thing being searched for, such as `red` and `running` in `red running shoes`. A result can match the main thing and still miss a modifier."
 section = "intent-in-product-search"
 
 [concepts.relations]
@@ -178,7 +178,7 @@ part-of = ["intent"]
 [[concepts]]
 id = "binary-label"
 term = "binary label"
-definition = "A binary label says relevant or not."
+definition = "A binary label is a judgment with only two values, such as relevant or not relevant for a search result. Unlike a graded label, it doesn't say how relevant the result is."
 section = "graded-relevance"
 example = "binary-labels-hide-partial"
 
@@ -190,7 +190,7 @@ broader = ["judgment"]
 id = "graded-label"
 term = "graded label"
 aliases = ["graded judgments"]
-definition = "A graded label, such as WANDS's exact, partial or irrelevant, says how relevant."
+definition = "A graded label is a judgment, on a scale, of how relevant a result is to a query, such as exact, partial or irrelevant, rather than a plain yes or no. It lets a ranking measure reward the best results more than passable ones."
 section = "graded-relevance"
 example = "binary-labels-hide-partial"
 
@@ -202,7 +202,7 @@ id = "gain"
 term = "gain"
 context = "search-evaluation"
 aliases = ["gains"]
-definition = "A gain is what a result at a given position adds to the score before the position discount."
+definition = "In discounted cumulative gain (DCG), a measure of ranking quality, a gain is the value a result contributes for how relevant it is, before being reduced for its position. A more relevant result usually has a higher gain."
 section = "graded-relevance"
 example = "gain-choice-changes-ndcg"
 
@@ -239,7 +239,7 @@ contrasts-with = ["position-bias"]
 [[concepts]]
 id = "pool"
 term = "pool"
-definition = "Nobody judges every product for every query, so test collections judge a pool instead, a set of candidates gathered for each query."
+definition = "In search evaluation, a pool is the set of documents chosen to be judged for a query, usually the top results of several systems put together. Judging only the pool is affordable, but a relevant document outside it stays unjudged."
 section = "pooled-judgments"
 
 [concepts.relations]
@@ -248,7 +248,7 @@ prerequisite-of = ["unjudged"]
 [[concepts]]
 id = "unjudged"
 term = "unjudged"
-definition = "A product without a judgment for a query is unjudged for it"
+definition = "An unjudged result is one that nobody has rated for relevance to a given query. It isn't the same as irrelevant, though many search measures count it that way, which can punish a system for finding new results."
 section = "pooled-judgments"
 example = "trundle-daybeds-unjudged"
 
@@ -259,7 +259,7 @@ prerequisite-of = ["condensed-list"]
 id = "judged-at-k"
 term = "Judged@k"
 aliases = ["judged@10"]
-definition = "Judged@k is the share of the top k that has a judgment of any grade"
+definition = "Judged@k is the share of a search's top k results that have already been rated for relevance. When it's low, measures such as nDCG@k are hard to trust, because unrated results are usually counted as irrelevant."
 formula = "judged@k = (number of the top k products that have a judgment for the query) / k"
 section = "unjudged-results"
 example = "unjudged-in-bm25-top-10"
@@ -271,7 +271,7 @@ measured-from = ["judgment"]
 id = "condensed-list"
 term = "condensed list"
 aliases = ["condensed"]
-definition = "the condensed list, a ranking with its unjudged products dropped before scoring, so the judged ones move up"
+definition = "A condensed list is a search ranking with every result that nobody has judged for relevance removed before scoring, so the judged ones move up. It avoids counting an unjudged result as irrelevant when the judgments are incomplete."
 section = "unjudged-results"
 example = "condensed-ndcg"
 
@@ -294,7 +294,7 @@ contrasts-with = ["recall-at-k"]
 id = "recall-at-k"
 term = "Recall at k"
 aliases = ["recall@k", "recall@10"]
-definition = "Recall at k, recall@k, is the share of all relevant products that appear in the top k."
+definition = "Recall at k is the share of all the documents relevant to a query that appear in its first k results, usually averaged over queries. It measures how much was found, while precision at k measures how much of what came back is relevant."
 section = "count-relevant-in-top-k"
 example = "precision-recall-by-hand"
 
@@ -316,7 +316,7 @@ measured-from = ["judgment"]
 id = "mean-reciprocal-rank"
 term = "Mean reciprocal rank"
 aliases = ["MRR"]
-definition = "the mean of RR over queries is the mean reciprocal rank (MRR)"
+definition = "Mean reciprocal rank (MRR) is a search quality score: for each query, take 1 divided by the position of the first relevant result, or 0 if there is none, then average over the queries. It suits searches where one good answer is enough."
 section = "score-the-first-relevant-result"
 example = "reciprocal-rank-by-hand"
 
@@ -339,7 +339,7 @@ computed-from = ["search-evaluation/gain"]
 id = "ndcg"
 term = "Normalized DCG"
 aliases = ["nDCG", "nDCG@k", "nDCG@10"]
-definition = "Normalized DCG (nDCG) divides a ranking's DCG by the DCG of the ideal ranking."
+definition = "Normalized DCG (nDCG) is a score from 0 to 1 for how well a search ranking puts the most relevant results first. It adds up the results' relevance, counting lower positions less, and divides by the total for the best possible ranking."
 formula = "nDCG@k = DCG@k / DCG@k of the ideal ranking"
 section = "build-ndcg-from-dcg"
 example = "ndcg-from-scratch"
@@ -363,7 +363,7 @@ computed-from = ["run"]
 [[concepts]]
 id = "significance-test"
 term = "significance test"
-definition = "A significance test asks how surprising a gap between two rankers would be under the null hypothesis"
+definition = "A significance test is a calculation of how surprising an observed difference would be if there were no real difference, an assumption called the null hypothesis. A highly surprising result, with a small p-value, is taken as evidence of a real difference."
 section = "permutation-test-on-queries"
 
 [concepts.relations]
@@ -372,7 +372,7 @@ prerequisite-of = ["bonferroni-correction", "power", "peeking"]
 [[concepts]]
 id = "null-hypothesis"
 term = "null hypothesis"
-definition = "the null hypothesis, the assumption that the rankers are equally good"
+definition = "The null hypothesis is a statistical test's starting assumption, usually that there is no real effect or difference, such as between two versions of a page. The test measures how surprising the data would be if that were true."
 section = "permutation-test-on-queries"
 
 [concepts.relations]
@@ -392,7 +392,7 @@ part-of = ["significance-test"]
 id = "paired-test"
 term = "paired test"
 aliases = ["paired"]
-definition = "The tests in this book are paired: both rankers are scored on the same queries, so each test works on the per-query differences, and a hard query's low scores cancel out."
+definition = "A paired test is a significance test on two systems measured on the same items. It works on the difference for each item, so items that are hard for both cancel out and smaller real differences can be detected."
 section = "permutation-test-on-queries"
 
 [concepts.relations]
@@ -404,7 +404,7 @@ part-of = ["evaluation-harness"]
 [[concepts]]
 id = "permutation-test"
 term = "permutation test"
-definition = "A permutation test builds the gaps you'd see under the null hypothesis directly."
+definition = "A permutation test is a significance test that shuffles which group each result belongs to, many times, and recomputes the difference each time. The p-value is the share of shuffles whose difference is at least as large as the one observed."
 section = "permutation-test-on-queries"
 example = "permutation-test-by-hand"
 
@@ -415,7 +415,7 @@ implemented-by = [{ to = "scipy", versions = ">=1.18" }]
 [[concepts]]
 id = "standard-error"
 term = "standard error"
-definition = "standard error: the standard deviation of the differences divided by the square root of the number of queries, which estimates how far the mean would move from one sample of queries to another"
+definition = "A standard error is the standard deviation of an estimate across repeated samples: how far it would typically move if you collected the data again. For a mean, it's the standard deviation of the values divided by the square root of their number."
 section = "paired-t-test-on-queries"
 example = "paired-t-test-by-hand"
 
@@ -427,13 +427,13 @@ prerequisite-of = ["t-distribution"]
 [[concepts]]
 id = "t-distribution"
 term = "t distribution"
-definition = "t distribution: bell-shaped, with heavier tails than the normal, and a shape set by its degrees of freedom, here one fewer than the number of queries"
+definition = "The t distribution is a bell-shaped probability curve with heavier tails than the normal. It is used to assess an average whose spread is estimated from a small sample, and gets closer to the normal as the sample grows."
 section = "paired-t-test-on-queries"
 
 [[concepts]]
 id = "confidence-interval"
 term = "confidence interval"
-definition = "A confidence interval is a range of plausible values for the true mean difference"
+definition = "A confidence interval is a range of plausible values for a quantity estimated from a sample, such as an average. A 95% interval comes from a method whose ranges are meant to contain the true value in 95% of repeated samples."
 section = "report-the-size-of-a-gap"
 
 [concepts.relations]
@@ -443,7 +443,7 @@ computed-from = ["per-query-differences"]
 [[concepts]]
 id = "bootstrap"
 term = "bootstrap"
-definition = "The bootstrap builds a confidence interval by resampling."
+definition = "The bootstrap is a way to measure the uncertainty of an estimate: draw many samples of the same size from the data, with replacement, and recompute the estimate each time. The spread of the results gives a confidence interval."
 section = "report-the-size-of-a-gap"
 example = "bootstrap-interval-by-hand"
 
@@ -454,7 +454,7 @@ implemented-by = [{ to = "scipy", versions = ">=1.18" }]
 [[concepts]]
 id = "percentile-interval"
 term = "percentile interval"
-definition = "The percentile interval is the middle 95% of the resampled means."
+definition = "The percentile interval, or percentile bootstrap, is a confidence interval found by resampling: draw many samples from the data with replacement, compute the statistic on each, and take the middle 95% of the results, or another share for another confidence level."
 section = "report-the-size-of-a-gap"
 example = "bootstrap-interval-by-hand"
 
@@ -477,7 +477,7 @@ contrasts-with = ["p-value"]
 id = "bonferroni-correction"
 term = "Bonferroni correction"
 aliases = ["Bonferroni"]
-definition = "The Bonferroni correction is a simple, conservative fix: when you test m hypotheses, test each at 0.05 divided by m"
+definition = "The Bonferroni correction is an adjustment for running several significance tests at once: divide the significance threshold by the number of tests, or multiply each p-value by it. It keeps the chance of any false positive across all the tests within the chosen level."
 section = "when-a-difference-is-established"
 example = "compare-chapter-one-rankers"
 
@@ -487,14 +487,14 @@ same-as = ["https://rollingedition.com/concepts/artificial-intelligence/bonferro
 [[concepts]]
 id = "evaluation-harness"
 term = "evaluation harness"
-definition = "an evaluation harness, which holds everything fixed except the ranker: the same queries, judgments, metrics and tests, so that two runs differ only in their rankings"
+definition = "An evaluation harness is the code that runs each version of a system on the same test items and scores it with the same metrics. Because everything else is held fixed, a change in score comes from the change in the system."
 section = "compare-runs-in-a-harness"
 example = "compare-chapter-one-rankers"
 
 [[concepts]]
 id = "judge"
 term = "judge"
-definition = "This chapter calls whoever gives a judgment, person or LLM, a judge"
+definition = "A judge, in search evaluation, is a person or language model that grades how relevant a result is to a query, following written guidelines. Search systems are then scored and compared on those grades."
 section = "write-judging-guidelines"
 
 [concepts.relations]
@@ -539,7 +539,7 @@ close-to = ["https://rollingedition.com/concepts/artificial-intelligence/kappa"]
 [[concepts]]
 id = "weighted-kappa"
 term = "Weighted kappa"
-definition = "Weighted kappa gives each disagreement a weight by its distance and compares the weighted disagreement with the weighted disagreement expected by chance"
+definition = "Weighted kappa measures how well two raters agree on an ordered scale, beyond what chance would give. Larger disagreements count more than small ones: 1 means full agreement and 0 no better than chance."
 formula = "weighted kappa = 1 - (sum of weight × observed count) / (sum of weight × count expected by chance)"
 section = "weighted-kappa-for-grades"
 example = "weighted-kappa-by-hand"
@@ -551,7 +551,7 @@ implemented-by = [{ to = "scikit-learn", versions = ">=1.9" }]
 [[concepts]]
 id = "linear-weights"
 term = "linear weights"
-definition = "With linear weights, a disagreement one grade apart weighs 0.5 and one two grades apart weighs 1"
+definition = "Linear weights are a way to score disagreement between two raters in which the penalty grows in step with the distance between their grades: two grades apart counts twice as much as one. They're used in weighted kappa, a measure of agreement."
 section = "weighted-kappa-for-grades"
 example = "weighted-kappa-by-hand"
 
@@ -561,7 +561,7 @@ part-of = ["weighted-kappa"]
 [[concepts]]
 id = "confusion-matrix"
 term = "confusion matrix"
-definition = "A confusion matrix shows how two judges differ: a table of counts with one row for each of the store's grades and one column for each of the LLM's, both in the order exact, partial, irrelevant."
+definition = "A confusion matrix is a table of counts that compares two sets of labels for the same items, usually the true class against the predicted one. The diagonal counts agreements, and every other cell counts one kind of disagreement."
 section = "read-llm-error-direction"
 example = "llm-confusion-matrix"
 
@@ -573,7 +573,7 @@ computed-from = ["grade"]
 id = "concordant-pair"
 term = "concordant pair"
 aliases = ["concordant"]
-definition = "A pair of systems is concordant when two orderings put it the same way round"
+definition = "A concordant pair is two items that two rankings put in the same order, such as A above B in both. The more of them there are, the better the rankings agree."
 section = "system-order-human-versus-llm"
 example = "kendall-tau-four-rankers"
 
@@ -584,7 +584,7 @@ contrasts-with = ["discordant-pair"]
 id = "discordant-pair"
 term = "discordant pair"
 aliases = ["discordant"]
-definition = "A pair of systems is concordant when two orderings put it the same way round, and discordant when two orderings put it opposite ways round."
+definition = "A discordant pair is two items that two rankings put in opposite orders, such as A above B in one and B above A in the other. Each one is a disagreement between the rankings."
 section = "system-order-human-versus-llm"
 example = "kendall-tau-four-rankers"
 
@@ -592,7 +592,7 @@ example = "kendall-tau-four-rankers"
 id = "kendalls-tau"
 term = "Kendall's tau"
 aliases = ["tau"]
-definition = "Tau is concordant pairs minus discordant pairs, divided by all pairs, from 1 for the same order to −1 for the reverse."
+definition = "Kendall's tau measures how well two rankings of the same items agree. It's the number of pairs that both put in the same order, minus the number they put in opposite orders, divided by the number of pairs: 1 means the same order and −1 the reverse."
 section = "system-order-human-versus-llm"
 example = "kendall-tau-four-rankers"
 
@@ -604,7 +604,7 @@ contrasts-with = ["cohens-kappa"]
 [[concepts]]
 id = "prediction-powered-inference"
 term = "Prediction-powered inference"
-definition = "Prediction-powered inference rigorously corrects a model's predictions with a human sample, with confidence intervals that hold \"without making any assumptions on the machine-learning algorithm that supplies the predictions\""
+definition = "Prediction-powered inference is a statistical method that estimates a quantity, such as an average, from many model predictions and a small random sample labelled by people. The sample measures the model's error and corrects for it, which keeps the confidence interval valid."
 formula = "corrected = mean over all queries of the LLM score + mean over the human sample of (human score − LLM score)"
 section = "calibrate-on-a-human-sample"
 example = "correct-llm-scores-with-humans"
@@ -612,7 +612,7 @@ example = "correct-llm-scores-with-humans"
 [[concepts]]
 id = "lexical-retrieval"
 term = "Lexical retrieval"
-definition = "Lexical retrieval finds and ranks products by the words they share with the query."
+definition = "Lexical retrieval is search that finds and ranks documents by the words they share with the query, as BM25 does. It can match an exact name or code, but misses a document that says the same thing in other words."
 section = "lexical-retrieval"
 
 [concepts.relations]
@@ -622,7 +622,7 @@ prerequisite-of = ["hybrid-retrieval"]
 [[concepts]]
 id = "token"
 term = "token"
-definition = "Splitting the text into pieces gives tokens."
+definition = "A token, in text search, is one piece of a document or query, usually a word, produced by splitting the text. After further steps, such as removing very common words, the tokens left become the terms that search matches on."
 section = "split-text-into-terms"
 example = "tokenize-product-text"
 
@@ -632,7 +632,7 @@ prerequisite-of = ["term"]
 [[concepts]]
 id = "stop-word"
 term = "stop word"
-definition = "stop words, very common words such as `the` and `with`"
+definition = "A stop word is a word, such as `the` or `with`, so common that it usually says little about what a text covers. Many search systems ignore stop words or give them little weight, because so many documents contain them."
 section = "split-text-into-terms"
 example = "tokenize-product-text"
 
@@ -642,7 +642,7 @@ broader = ["token"]
 [[concepts]]
 id = "term"
 term = "term"
-definition = "Removing stop words, very common words such as `the` and `with`, leaves the terms that search compares"
+definition = "A term is a unit of text that a search engine stores in its index and matches on, usually a word after steps such as lowercasing and trimming endings. A document can match a query only on the terms they share."
 section = "split-text-into-terms"
 example = "tokenize-product-text"
 
@@ -653,14 +653,14 @@ prerequisite-of = ["inverted-index"]
 [[concepts]]
 id = "vocabulary"
 term = "vocabulary"
-definition = "all the terms in the catalog form its vocabulary"
+definition = "A vocabulary, in search, is the set of distinct terms that appear in a collection of documents. The index has one entry for each of them, so a query word outside the vocabulary matches nothing."
 section = "split-text-into-terms"
 example = "inverted-index-by-hand"
 
 [[concepts]]
 id = "probe-query"
 term = "probe query"
-definition = "a probe query: one written for this chapter to test a behaviour, not one of the store's queries"
+definition = "In this book, a probe query is a query written to test one behaviour of a search engine, such as how it handles a misspelling, rather than taken from real users. It shows whether the behaviour works, not how often it matters."
 section = "split-text-into-terms"
 example = "tokenize-product-text"
 
@@ -670,7 +670,7 @@ contrasts-with = ["judgment"]
 [[concepts]]
 id = "inverted-index"
 term = "inverted index"
-definition = "An inverted index turns the texts around: for each term, it keeps the list of products that contain the term"
+definition = "An inverted index is a data structure for searching text: for each term, it keeps the list of documents that contain it. A search looks up the query's terms and reads their lists, instead of scanning every document."
 section = "build-an-inverted-index"
 example = "inverted-index-by-hand"
 wikidata = "Q1671754"
@@ -682,7 +682,7 @@ prerequisite-of = ["learned-sparse-retrieval"]
 [[concepts]]
 id = "postings"
 term = "postings"
-definition = "the list of products that contain the term, called the term's postings"
+definition = "Postings are the list of documents that contain a given term, kept in a search index. Each entry often records how many times the term occurs in the document, and where."
 section = "build-an-inverted-index"
 example = "inverted-index-by-hand"
 
@@ -693,7 +693,7 @@ part-of = ["inverted-index"]
 id = "term-frequency"
 term = "term frequency"
 aliases = ["tf"]
-definition = "With each product, the postings store the term frequency, the number of times the term occurs in that product's text."
+definition = "Term frequency (tf) is the number of times a term occurs in one document. Search scoring uses it as a sign that the document is about that term, often with each further occurrence counting for less."
 section = "build-an-inverted-index"
 example = "inverted-index-by-hand"
 
@@ -703,7 +703,7 @@ part-of = ["postings"]
 [[concepts]]
 id = "document-frequency"
 term = "document frequency"
-definition = "The number of products in a term's postings is its document frequency"
+definition = "Document frequency is the number of documents in a collection that contain a given term. Search ranking uses it to give rare terms more weight than common ones, since a rare term says more about what a document covers."
 section = "build-an-inverted-index"
 example = "inverted-index-by-hand"
 
@@ -714,7 +714,7 @@ computed-from = ["postings"]
 id = "inverse-document-frequency"
 term = "inverse document frequency"
 aliases = ["IDF"]
-definition = "the inverse document frequency, IDF: the logarithm of the number of products divided by the term's document frequency, high for a rare term and low for a common one"
+definition = "Inverse document frequency (IDF) is a weight for a search term: in its basic form, the logarithm of the number of documents divided by the number that contain the term. It's high for rare terms and low for common ones, which say little about relevance."
 formula = "idf(t)       = ln(N / df(t))"
 section = "weight-terms-with-tf-idf"
 example = "tf-idf-by-hand"
@@ -725,7 +725,7 @@ computed-from = ["document-frequency"]
 [[concepts]]
 id = "tf-idf"
 term = "TF-IDF"
-definition = "TF-IDF multiplies tf and IDF for each query term and adds them up"
+definition = "TF-IDF is a weight for how much a term says about a document: how often the term occurs in it (term frequency), multiplied by a factor that's higher for rarer terms (inverse document frequency). Adding up the weights of a query's terms gives the document's score for that query."
 formula = "tf-idf(q, d) = sum over query terms t of  tf(t, d) × idf(t)"
 section = "weight-terms-with-tf-idf"
 example = "tf-idf-by-hand"
@@ -769,7 +769,7 @@ implemented-by = [{ to = "pystemmer", versions = ">=3.1" }]
 [[concepts]]
 id = "stem"
 term = "stem"
-definition = "the forms of a word share one term, its stem"
+definition = "A stem is the shortened form that search software uses in place of several forms of a word, so that `run`, `runs` and `running` match each other. It needn't be a real word."
 section = "stem-word-forms"
 example = "stemmer-merges-word-forms"
 
@@ -779,7 +779,7 @@ broader = ["term"]
 [[concepts]]
 id = "field"
 term = "field"
-definition = "A product's text has parts, called fields"
+definition = "A field is a named part of a document in a search system, such as its title, description or brand. Keeping fields apart lets a search weigh a match in the title above one in the description."
 section = "weight-the-product-name"
 example = "fields-scored-apart"
 
@@ -789,7 +789,7 @@ prerequisite-of = ["bm25f"]
 [[concepts]]
 id = "bm25f"
 term = "BM25F"
-definition = "Combining a term's weighted frequencies across fields before saturating the total is BM25F."
+definition = "BM25F is a version of the BM25 keyword-ranking formula for documents with several fields, such as title and body. It weights and adds a word's counts across the fields first, then limits how much repeating the word can raise the score."
 section = "weight-the-product-name"
 example = "repeat-the-name-field"
 
@@ -799,7 +799,7 @@ computed-from = ["term-frequency"]
 [[concepts]]
 id = "attribute"
 term = "attribute"
-definition = "a catalog often keeps facts about a product as structured attributes, such as `color: clear` or `material: glass`"
+definition = "An attribute is a named fact about a product or other item, such as `color: blue` or `material: glass`, stored apart from its free text. Search can then filter, group or rank on it exactly."
 section = "index-attributes-as-a-field"
 example = "add-attributes-field"
 
@@ -819,7 +819,7 @@ contrasts-with = ["bm25"]
 [[concepts]]
 id = "positional-index"
 term = "positional index"
-definition = "A positional index stores, for each term and product, the positions where the term occurs, so that a phrase becomes a check on positions"
+definition = "A positional index is a search index that records where in each document a term occurs, not only that it does. It makes phrase searches possible, such as finding `running` directly followed by `shoes`, by comparing positions."
 section = "match-phrases-with-positions"
 example = "phrase-positions-by-hand"
 
@@ -839,7 +839,7 @@ prerequisite-of = ["bi-encoder", "semantic-search/embedding"]
 [[concepts]]
 id = "dimension"
 term = "dimension"
-definition = "Every text gets the same count of numbers, the embedding's dimension, whether it's a three-word query or a product's whole description."
+definition = "The dimension of an embedding is how many numbers its vector holds, such as 384 or 1,024. The model fixes it, so every text gets the same count of numbers, however short or long the text is."
 section = "turn-text-into-embeddings"
 example = "inspect-recorded-embeddings"
 
@@ -850,7 +850,7 @@ prerequisite-of = ["matryoshka-training"]
 [[concepts]]
 id = "bi-encoder"
 term = "bi-encoder"
-definition = "Search uses the encoder as a bi-encoder: it encodes each product by itself, once, ahead of time, and each query by itself when the shopper types it."
+definition = "A bi-encoder is a model that turns queries and documents into vectors separately, so document vectors can be computed ahead of time and compared quickly with each new query. A cross-encoder reads the two together, which is slower but usually more accurate."
 section = "turn-text-into-embeddings"
 
 [concepts.relations]
@@ -860,7 +860,7 @@ contrasts-with = ["cross-encoder"]
 id = "token"
 term = "token"
 context = "semantic-search"
-definition = "The store's encoder reads text as tokens, word pieces from its own vocabulary, not the terms of chapter 5's tokenizer."
+definition = "A token, for a language model, is the unit of text that it reads: a word, part of a word or a punctuation mark, taken from the model's fixed vocabulary. A rare or long word is usually split into several."
 section = "turn-text-into-embeddings"
 example = "inspect-recorded-embeddings"
 
@@ -904,14 +904,14 @@ computed-from = ["semantic-search/embedding", "https://rollingedition.com/concep
 [[concepts]]
 id = "nearest-neighbour-search"
 term = "nearest-neighbour search"
-definition = "Retrieval by embeddings is a nearest-neighbour search: find the k products whose vectors are most similar to the query's."
+definition = "Nearest-neighbour search is the task of finding the items in a collection whose vectors are closest to a given one. It's how search by embeddings works: the query becomes a vector, and the documents with the closest vectors are returned."
 section = "exact-nearest-neighbours-numpy"
 example = "exact-search-numpy"
 
 [[concepts]]
 id = "exact-search"
 term = "exact search"
-definition = "Exact search compares the query with every product and keeps the best k, so it never misses one."
+definition = "Exact search is vector search that compares the query with every stored item and keeps the closest. It never misses a true neighbour, but its cost grows with the collection, which is why large ones often use approximate search."
 section = "exact-nearest-neighbours-numpy"
 example = "exact-search-numpy"
 
@@ -947,7 +947,7 @@ contrasts-with = ["recall-at-k"]
 id = "hnsw"
 term = "HNSW"
 aliases = ["hierarchical navigable small world"]
-definition = "HNSW, short for hierarchical navigable small world, is a graph index."
+definition = "HNSW (hierarchical navigable small world) is an approximate index for finding nearby vectors quickly. It links each vector to close neighbours in a graph with several layers, and a search moves from coarse layers to fine ones, checking only a small part of the data."
 section = "hnsw-recall-for-speed"
 example = "hnsw-efsearch-sweep"
 
@@ -986,7 +986,7 @@ broader = ["fusion"]
 [[concepts]]
 id = "fusion"
 term = "fusion"
-definition = "Combining rankings is called fusion."
+definition = "Fusion is combining the ranked results of several searches, such as keyword search and vector search, into one list. An item ranked well by more than one search rises, so the merged list can be better than any single search's."
 section = "queries-each-retriever-wins"
 example = "fusion-gain-by-winning-retriever"
 
@@ -1016,7 +1016,7 @@ prerequisite-of = ["convex-combination"]
 id = "min-max-scaling"
 term = "per-query min-max scaling"
 aliases = ["min-max", "per-query min-max"]
-definition = "Per-query min-max scaling maps the lowest score among the query's ranked products to 0 and the highest to 1."
+definition = "Per-query min-max scaling is a way to put search scores on a common scale: for each query, the lowest score among the results becomes 0, the highest becomes 1, and the rest fall between. It lets scores from different search methods be added."
 formula = "min-max(s) = (s − lowest score among the query's candidates) / (highest − lowest)"
 section = "normalize-scores-before-adding"
 example = "raw-scores-versus-min-max"
@@ -1027,21 +1027,21 @@ contrasts-with = ["theoretical-min-max"]
 [[concepts]]
 id = "theoretical-min-max"
 term = "theoretical min-max"
-definition = "Theoretical min-max uses each score's lowest possible value instead of the lowest one seen: 0 for BM25 and −1 for cosine."
+definition = "Theoretical min-max is a way to put scores from different search methods on one 0-to-1 scale before combining them. The highest score seen becomes 1, but 0 stands for the lowest score the method can give, not the lowest one seen, so scores that lie close together aren't stretched apart."
 section = "normalize-scores-before-adding"
 example = "tune-blend-weights-on-train"
 
 [[concepts]]
 id = "z-score"
 term = "z-score"
-definition = "The z-score subtracts the mean of a query's scores and divides by their standard deviation."
+definition = "A z-score says how many standard deviations a value lies above or below its group's mean: subtract the mean, then divide by the standard deviation. It puts values from different scales, such as two search systems' scores, on a common one."
 section = "normalize-scores-before-adding"
 example = "tune-blend-weights-on-train"
 
 [[concepts]]
 id = "candidate-set"
 term = "candidate set"
-definition = "The candidate set for a query is the union of BM25's top 100 and semantic retrieval's top 100"
+definition = "A candidate set is the short list of documents that fast first-stage retrieval picks for a query, often by merging several methods' top results. Only these go on to the final ranking, so a document missed here can't be recovered."
 section = "normalize-scores-before-adding"
 example = "raw-scores-versus-min-max"
 
@@ -1053,7 +1053,7 @@ computed-from = ["bm25", "semantic-retrieval"]
 id = "reciprocal-rank-fusion"
 term = "reciprocal rank fusion"
 aliases = ["RRF"]
-definition = "Reciprocal rank fusion (RRF) scores each product by adding, over the rankings that contain it, 1 divided by the sum of a constant k and its rank"
+definition = "Reciprocal rank fusion (RRF) is a way to merge several rankings into one using positions alone. Each item scores the sum, over the rankings that contain it, of 1 / (k + its rank), where k is a constant, often 60."
 section = "rrf-settings-on-train"
 example = "rrf-k-on-train"
 
@@ -1064,7 +1064,7 @@ broader = ["fusion"]
 id = "weighted-rrf"
 term = "weighted RRF"
 aliases = ["weighted reciprocal rank fusion"]
-definition = "In weighted RRF, a product scores (1 − α) / (k + its BM25 rank) plus α / (k + its semantic rank)."
+definition = "Weighted RRF (reciprocal rank fusion) is a way to merge rankings that multiplies each ranking's contribution, 1 / (k + rank) with k a constant, by a weight before adding them up. It lets one retriever, such as semantic search, count more than another."
 section = "tune-blend-on-train"
 example = "weighted-rrf-one-product"
 
@@ -1074,7 +1074,7 @@ broader = ["reciprocal-rank-fusion"]
 [[concepts]]
 id = "learned-sparse-retrieval"
 term = "learned sparse retrieval"
-definition = "Learned sparse retrieval keeps BM25's machinery, an inverted index of terms, but has a neural model choose each product's terms and their weights."
+definition = "Learned sparse retrieval is a search method that keeps the inverted index of keyword search, but has a neural model choose each document's terms and their weights. It can add related words that the document never uses."
 section = "learned-sparse-splade"
 
 [concepts.relations]
@@ -1083,14 +1083,14 @@ narrower = ["splade"]
 [[concepts]]
 id = "splade"
 term = "SPLADE"
-definition = "SPLADE is one learned sparse retrieval model"
+definition = "SPLADE is a learned sparse retrieval model that turns a text into a weight for each entry in a vocabulary, nearly all of them zero. An ordinary keyword index can search the result, which still matches different wordings because related words get weight too."
 formula = "weight of term j = sum over the text's tokens i of  log(1 + ReLU(w_ij))"
 section = "learned-sparse-splade"
 
 [[concepts]]
 id = "expansion-terms"
 term = "expansion terms"
-definition = "The nonzero terms of a SPLADE vector include expansion terms: words the text doesn't contain but the model weights anyway, so a product can match a query word it never uses."
+definition = "Expansion terms, in learned sparse retrieval, are words that a model such as SPLADE gives weight to in a text although the text doesn't contain them. They let a document match a query that uses different words for the same thing."
 section = "learned-sparse-splade"
 example = "exact-products-missing-query-words"
 
@@ -1101,7 +1101,7 @@ part-of = ["splade"]
 id = "late-interaction"
 term = "late interaction"
 aliases = ["multi-vector retrieval"]
-definition = "Late interaction keeps one vector per token instead of one per text, so it is also called multi-vector retrieval."
+definition = "Late interaction is a retrieval method that stores one vector per token of a document, instead of one for the whole document, and compares them with the query's token vectors at search time. It keeps more detail but needs a larger index."
 section = "late-interaction-colbert"
 
 [concepts.relations]
@@ -1110,7 +1110,7 @@ narrower = ["colbert"]
 [[concepts]]
 id = "colbert"
 term = "ColBERT"
-definition = "ColBERT encodes the query and the product separately, as an embedding model does, and compares them only at the end."
+definition = "ColBERT is the retrieval model that introduced late interaction. It encodes the query and the document separately, one vector for every token, and scores the pair by matching each query token with its closest document token."
 section = "late-interaction-colbert"
 
 [concepts.relations]
@@ -1119,7 +1119,7 @@ contrasts-with = ["cross-encoder"]
 [[concepts]]
 id = "maxsim"
 term = "MaxSim"
-definition = "For each query token ColBERT finds the most similar product token, and it sums those maxima, an operation called MaxSim"
+definition = "MaxSim is the score used in late-interaction search, where queries and documents keep one vector per token. For each query vector it takes the highest similarity to any document vector, then adds up those maxima."
 formula = "score(query, product) = sum over query tokens q of  max over product tokens d of  cosine(q, d)"
 section = "late-interaction-colbert"
 
@@ -1160,7 +1160,7 @@ prerequisite-of = ["noisy-channel-model"]
 [[concepts]]
 id = "lexicon"
 term = "lexicon"
-definition = "The lexicon, the list of words that count as correct, decides what gets corrected."
+definition = "A lexicon is a list of words that a program treats as known. In spelling correction, a word in the lexicon is left alone, and a word outside it may be changed to the closest one inside."
 section = "correct-spelling-from-catalog"
 example = "catalog-spelling-corrector"
 
@@ -1178,7 +1178,7 @@ example = "spelling-context-counts"
 id = "text-normalization"
 term = "normalization"
 aliases = ["unit normalization"]
-definition = "Normalization maps the different ways of writing one thing to a single form, on the products and on the query alike."
+definition = "Normalization, in search, is turning the different ways of writing one thing into a single form, such as 5 ft, 5 feet and 60 inches. It's applied to documents and queries alike, so that they match."
 section = "normalize-units"
 example = "normalize-units-both-sides"
 
@@ -1199,7 +1199,7 @@ prerequisite-of = ["query-drift"]
 [[concepts]]
 id = "query-drift"
 term = "query drift"
-definition = "A word that expansion adds can match products the shopper didn't ask for, and move the query away from its meaning, which is called query drift."
+definition = "Query drift is when words added to a search query, such as automatic synonyms, move it away from what the user meant. The results then match the added words instead of the original need."
 section = "expand-with-synonyms"
 example = "synonym-expansion-train-and-test"
 
@@ -1215,7 +1215,7 @@ broader = ["query-expansion"]
 [[concepts]]
 id = "query-classification"
 term = "query classification"
-definition = "Query classification assigns a query to a class in the store's taxonomy"
+definition = "Query classification is assigning a search query to one of a fixed set of categories, such as a department or a type of request. Search can then use the category to filter or boost the results."
 section = "classify-queries-from-products"
 example = "query-classes-by-hand"
 
@@ -1225,7 +1225,7 @@ prerequisite-of = ["filter", "boost"]
 [[concepts]]
 id = "naive-bayes"
 term = "naive Bayes"
-definition = "In words, naive Bayes finds a class likely for a query when the class is common among products, and when the query's words are common in that class's product text."
+definition = "Naive Bayes is a simple classifier that combines how common each class is with how often each word or other feature appears in it. It's called naive because it treats the features as independent of each other within a class."
 formula = "predicted class = argmax over classes c of  log P(c) + sum over the query's words w of  log P(w | c)"
 section = "classify-queries-from-products"
 example = "query-classes-by-hand"
@@ -1236,14 +1236,14 @@ implemented-by = [{ to = "scikit-learn", versions = ">=1.0" }]
 [[concepts]]
 id = "filter"
 term = "filter"
-definition = "A filter keeps only products in the predicted class."
+definition = "A filter, in search, is a condition that removes every result that fails it, such as a category or a price limit, however relevant the result is."
 section = "boost-predicted-class"
 example = "class-boost-train-and-test"
 
 [[concepts]]
 id = "boost"
 term = "boost"
-definition = "A boost adds a fixed amount to the scores of products in the predicted class, so that they move up without anything else being removed."
+definition = "A boost is an amount added to, or multiplied into, the search scores of documents that meet a condition, such as being in stock or matching in the title. They move up the ranking, and unlike a filter, a boost removes nothing."
 section = "boost-predicted-class"
 example = "class-boost-train-and-test"
 
@@ -1261,7 +1261,7 @@ example = "llm-rewrites-on-train"
 id = "hyde"
 term = "HyDE"
 aliases = ["hypothetical document embeddings"]
-definition = "Where a rewrite asks the LLM for a better query, HyDE, short for hypothetical document embeddings, asks it for the document it imagines would answer the query."
+definition = "HyDE, short for hypothetical document embeddings, is a search technique in which a language model first writes an imagined answer to the query, and the search looks for real documents similar to it. The idea is that an imagined answer reads more like the right document than the query does."
 formula = "hyde(query) = (embedding(hypothetical product) + embedding(query)) / 2,  then scaled to length 1"
 section = "hyde-hypothetical-products"
 example = "hyde-train-and-test"
@@ -1273,7 +1273,7 @@ computed-from = ["hypothetical-document", "semantic-search/embedding"]
 [[concepts]]
 id = "hypothetical-document"
 term = "hypothetical document"
-definition = "hypothetical document, written by an LLM to answer the query"
+definition = "A hypothetical document is a made-up answer to a search query, written by a language model and used to find real documents with similar meaning, in place of the query or together with it. Its details may be wrong, because it's used only to search and never shown as an answer."
 section = "hyde-hypothetical-products"
 example = "hyde-train-and-test"
 
@@ -1289,7 +1289,7 @@ computed-from = ["judgment"]
 [[concepts]]
 id = "standalone-query"
 term = "standalone query"
-definition = "standalone query, one that reads without the earlier turns and keeps what the shopper still wants"
+definition = "A standalone query is a search query rewritten from a conversation so that it makes sense without the earlier messages. After a question about running shoes, for example, \"any in red\" becomes \"red running shoes\"."
 section = "standalone-follow-ups"
 example = "follow-up-refinements"
 
@@ -1307,7 +1307,7 @@ broader = ["query-rewriting"]
 id = "feature"
 term = "feature"
 aliases = ["features", "ranking feature"]
-definition = "A learned ranker scores each pair of a query and a product from a list of numbers, its features, and learns from judgments how to weigh them."
+definition = "A feature is an input value a model reads to make a prediction, such as a customer's age, the hour of the day or a product's price. In a table, each feature is usually one column."
 section = "ranking-features"
 example = "ranking-features-by-grade"
 
@@ -1318,7 +1318,7 @@ close-to = ["https://rollingedition.com/concepts/feature-engineering/feature"]
 [[concepts]]
 id = "query-dependent-feature"
 term = "query-dependent feature"
-definition = "A query-dependent feature describes the query and the product together, such as a BM25 score."
+definition = "A query-dependent feature, in a model that ranks search results, is an input computed from the query and a document together, such as how well their words match."
 section = "ranking-features"
 example = "ranking-features-by-grade"
 
@@ -1328,7 +1328,7 @@ broader = ["feature"]
 [[concepts]]
 id = "query-independent-feature"
 term = "query-independent feature"
-definition = "A query-independent feature describes the product alone, such as how many shoppers rated it."
+definition = "A query-independent feature is a ranking signal that depends only on the document, not on what was searched for, such as its popularity, age or rating. It can be computed before any query arrives."
 section = "ranking-features"
 example = "ranking-features-by-grade"
 
@@ -1340,7 +1340,7 @@ contrasts-with = ["query-dependent-feature"]
 id = "ranking-candidate"
 term = "candidate"
 aliases = ["candidates"]
-definition = "A ranker scores only candidates, the products a cheaper retrieval stage returns"
+definition = "In a search system, a candidate is an item that a fast first stage has retrieved and passed on to be ranked. A slower ranker, usually more accurate, scores only the candidates, not the whole collection."
 section = "ranking-features"
 example = "ranking-features-by-grade"
 
@@ -1357,7 +1357,7 @@ computed-from = ["feature", "judgment"]
 [[concepts]]
 id = "pointwise-model"
 term = "pointwise model"
-definition = "A pointwise model predicts each product's grade on its own, as a regression or a classification."
+definition = "A pointwise model is a ranking model that predicts how relevant each result is on its own, as a number or a class, and then sorts by the prediction. Pairwise and listwise models learn from results compared with each other."
 section = "learn-from-pairs"
 example = "lambdamart-choices-on-train"
 
@@ -1367,7 +1367,7 @@ broader = ["learning-to-rank"]
 [[concepts]]
 id = "pairwise-model"
 term = "pairwise model"
-definition = "A pairwise model learns which of two products should rank higher."
+definition = "A pairwise model is a ranking model trained on pairs: given two results for the same query, it learns which should rank higher. It needs only relative judgments, not a relevance score for each result."
 section = "learn-from-pairs"
 
 [concepts.relations]
@@ -1395,7 +1395,7 @@ computed-from = ["https://rollingedition.com/concepts/supervised-learning/decisi
 [[concepts]]
 id = "lambdamart"
 term = "LambdaMART"
-definition = "LambdaMART uses LambdaRank's λ as the gradients for gradient-boosted trees"
+definition = "LambdaMART is a method for training a model to rank search results. It builds decision trees one after another, each correcting the last, and gives a pair of results more weight the more the ranking measure would change if they swapped places."
 section = "learn-from-pairs"
 example = "lambdamart-on-test"
 
@@ -1407,7 +1407,7 @@ implemented-by = [{ to = "lightgbm", versions = ">=4.0" }]
 [[concepts]]
 id = "early-stopping"
 term = "early stopping"
-definition = "Early stopping scores held-out train queries after every tree, and keeps the trees up to the best score once 30 more bring no gain."
+definition = "Early stopping is a way to limit overfitting in a model trained in rounds: after each round, score it on data kept out of training, stop once the score no longer improves, and keep the model from the best round."
 section = "train-lambdamart"
 example = "lambdamart-on-test"
 
@@ -1417,7 +1417,7 @@ close-to = ["https://rollingedition.com/concepts/deep-learning/early-stopping"]
 [[concepts]]
 id = "cross-validation"
 term = "cross-validation"
-definition = "Choose the tree size by cross-validation on the train queries: split them into five folds, rank each fold with a model fitted on three others and stopped early on the fifth, and score every query once."
+definition = "Cross-validation is a way to estimate how well a model will do on new data. It splits the data into parts, trains on all but one, scores the part left out, repeats for each part and averages the scores."
 section = "train-lambdamart"
 example = "lambdamart-tree-size-on-train"
 
@@ -1425,7 +1425,7 @@ example = "lambdamart-tree-size-on-train"
 id = "feature-importance"
 term = "feature importance"
 aliases = ["gain importance"]
-definition = "Feature importance shows what a model learned: LightGBM's \"gain\" importance is the \"total gains of splits which use the feature\""
+definition = "Feature importance is a score for how much a model relied on each input column. In tree models, gain importance adds up how much each split on the column improved the fit. It describes the model, not cause and effect."
 section = "lambdamart-on-test-queries"
 example = "lambdamart-on-test"
 applies_to = ["lightgbm"]
@@ -1437,7 +1437,7 @@ computed-from = ["gradient-boosted-trees"]
 [[concepts]]
 id = "pointwise-llm-reranking"
 term = "pointwise LLM reranking"
-definition = "Pointwise, an LLM judges each product alone and returns a label or a score."
+definition = "Pointwise LLM reranking is reordering search results by asking a language model to judge each one alone against the query and return a label or a score. The calls can run in parallel, but the model never compares two results directly."
 section = "llm-pointwise-reranking"
 example = "llm-pointwise-rerank"
 
@@ -1447,7 +1447,7 @@ broader = ["reranking"]
 [[concepts]]
 id = "pairwise-llm-reranking"
 term = "pairwise LLM reranking"
-definition = "Pairwise, an LLM says which of two products fits the query better."
+definition = "Pairwise LLM reranking is a way to order search results by showing them to a language model two at a time, asking which fits the query better, and combining the answers into a ranking. It usually needs many more calls than judging each result once."
 section = "llm-pointwise-reranking"
 
 [concepts.relations]
@@ -1467,7 +1467,7 @@ prerequisite-of = ["positional-bias"]
 [[concepts]]
 id = "sliding-window"
 term = "sliding window"
-definition = "A prompt can hold only so many products, so a long list is reranked in a sliding window: RankGPT reranks BM25's top 100 with \"a window size of 20 and step size of 10\", from the bottom of the list up"
+definition = "A sliding window, in reranking with a language model, is a way to sort a list too long for one prompt. The model orders one part of the list at a time, moving up from the bottom in overlapping steps, so good results rise."
 section = "llm-listwise-reranking"
 
 [concepts.relations]
@@ -1476,7 +1476,7 @@ part-of = ["listwise-llm-reranking"]
 [[concepts]]
 id = "positional-bias"
 term = "positional bias"
-definition = "A listwise answer can suffer from positional bias: an LLM's tendency to let a product's place in the prompt affect its rank, not the click position bias of shoppers."
+definition = "Positional bias, in a language model, is its tendency to let an item's place in the prompt, such as first or last, affect how it ranks or judges that item. Showing the same items in another order and comparing the answers reveals it."
 section = "llm-position-bias"
 example = "listwise-position-bias"
 
@@ -1487,7 +1487,7 @@ measured-from = ["kendalls-tau"]
 [[concepts]]
 id = "rerank-depth"
 term = "rerank depth"
-definition = "the rerank depth, how many products the reranker reads per query, is a budget decision"
+definition = "The rerank depth is how many of the first search results a reranker, a slower model that is usually more accurate, reorders for each query. A greater depth can rescue good results from further down, but it adds time and cost."
 section = "rerank-depth-from-budget"
 example = "rerank-depth-on-train"
 
@@ -1507,7 +1507,7 @@ same-as = ["https://rollingedition.com/concepts/fine-tuning/distillation"]
 [[concepts]]
 id = "student-model"
 term = "student"
-definition = "a small model, the student, to imitate a large model"
+definition = "A student is a small model trained, by distillation, to imitate the outputs of a larger one, the teacher. The aim is a model that keeps much of the teacher's quality on a task but is cheaper and faster to run."
 section = "distill-the-cross-encoder"
 example = "distilled-ranker-on-test"
 
@@ -1518,7 +1518,7 @@ computed-from = ["teacher-model"]
 [[concepts]]
 id = "teacher-model"
 term = "teacher"
-definition = "to imitate a large model, the teacher"
+definition = "A teacher, in distillation, is a large model whose outputs a smaller one, the student, is trained to imitate. It can label data that no person has judged."
 section = "distill-the-cross-encoder"
 example = "distilled-ranker-on-test"
 
@@ -1529,7 +1529,7 @@ part-of = ["distillation"]
 id = "agent"
 term = "agent"
 aliases = ["agents"]
-definition = "an agent, an LLM that runs the searches itself and decides how many to run"
+definition = "An agent is a program in which a language model chooses its own next step: it calls tools, reads the results and decides when to stop. A fixed pipeline, by contrast, follows steps written in advance."
 section = "retrieval-for-llm-applications"
 example = "agent-searches-in-traces"
 
@@ -1542,14 +1542,14 @@ contrasts-with = ["retrieval-augmented-generation"]
 id = "retrieval-augmented-generation"
 term = "Retrieval-augmented generation"
 aliases = ["RAG"]
-definition = "Retrieval-augmented generation (RAG), the design behind a shopping assistant, pairs an LLM with a retriever."
+definition = "Retrieval-augmented generation (RAG) is a design in which a system first searches a collection for passages relevant to a question, then gives them to a language model to answer from. It lets the model use current or private information and cite its sources."
 section = "put-retrieved-products-in-the-prompt"
 example = "rag-answers-by-context"
 
 [[concepts]]
 id = "prompt"
 term = "prompt"
-definition = "The retrieved text goes into the prompt, the input the model reads"
+definition = "A prompt is the input given to a language model: its instructions, the question and any material to work from, such as retrieved documents. The model writes its reply from what the prompt holds and what it learned in training."
 section = "put-retrieved-products-in-the-prompt"
 example = "catalog-against-the-context"
 
@@ -1561,7 +1561,7 @@ close-to = ["https://rollingedition.com/concepts/prompt-engineering/context"]
 id = "context"
 term = "context"
 context = "retrieval-augmented-generation"
-definition = "the retrieved text in a prompt is the context"
+definition = "Context, in retrieval-augmented generation, is the retrieved text placed in the prompt beside the question, so that the model can answer from it instead of from memory alone."
 section = "put-retrieved-products-in-the-prompt"
 example = "catalog-against-the-context"
 
@@ -1583,7 +1583,7 @@ measured-from = ["semantic-search/token"]
 id = "distractor"
 term = "distractor"
 aliases = ["distractors"]
-definition = "Products that look right but aren't are distractors"
+definition = "A distractor, in retrieval-augmented generation, is a retrieved item that looks relevant but isn't, such as a passage on the question's subject that doesn't hold the answer. Distractors in the prompt can make the model's answer worse."
 section = "retrieval-bounds-the-answer"
 
 [concepts.relations]
@@ -1593,7 +1593,7 @@ part-of = ["retrieval-augmented-generation/context"]
 id = "citation"
 term = "citation"
 aliases = ["citations"]
-definition = "A citation here is the ID an answer gives for a product it recommends."
+definition = "A citation, in an answer written by a language model, is a reference, attached to a statement, that names the source passage or record said to support it. It lets a reader, or a program, check the statement against its source."
 section = "retrieval-bounds-the-answer"
 example = "citations-inside-the-context"
 
@@ -1604,7 +1604,7 @@ close-to = ["https://rollingedition.com/concepts/retrieval-augmented-generation/
 id = "grounding"
 term = "Grounding"
 aliases = ["grounded"]
-definition = "Grounding means that an answer rests on the context it was given, as the exact share assumes, not on what the model remembers or invents."
+definition = "Grounding means basing a model's answer on source text it's given, such as retrieved documents, instead of on what it remembers from training. A grounded answer can be checked against those sources."
 section = "check-citations-against-context"
 example = "citations-inside-the-context"
 
@@ -1638,7 +1638,7 @@ measured-from = ["retrieval-augmented-generation/context"]
 id = "context-precision"
 term = "context precision"
 aliases = ["context precision@k"]
-definition = "Ragas's context precision is the rank-aware one of its context measures, the mean of precision@k over the positions that hold a relevant chunk"
+definition = "Context precision is a score for the passages retrieved to answer a question, used by the Ragas library. At each relevant passage, take the share of results so far that are relevant, then average those shares. It's higher when relevant passages come first."
 formula = "context precision@k = mean of precision@i over the positions i ≤ k that hold an exact product"
 section = "measure-the-context"
 example = "context-measures-by-hand"
@@ -1684,7 +1684,7 @@ part-of = ["retrieval-augmented-generation/context"]
 [[concepts]]
 id = "chunking"
 term = "chunking"
-definition = "chunking is the rule that cuts a document, such as a fixed number of tokens, sentences, paragraphs, or breaks chosen by meaning"
+definition = "Chunking is cutting documents into smaller pieces, called chunks, before indexing them for search, by a fixed number of tokens, by sentence or paragraph, or where the subject changes. A chunk takes up less of a model's prompt than the whole document, but one that is too small can lose what it is about."
 section = "choose-the-retrievable-unit"
 
 [[concepts]]
@@ -1725,7 +1725,7 @@ part-of = ["agent"]
 id = "trace"
 term = "trace"
 aliases = ["traces"]
-definition = "The trace is the record of every tool call and its result."
+definition = "A trace is the ordered record of everything one run or request did: for an AI agent, each model reply, tool call and tool result. It lets you see afterwards how the answer was reached and where it went wrong."
 section = "read-agent-searches"
 example = "agent-searches-in-traces"
 
@@ -1742,7 +1742,7 @@ example = "diff-semantic-against-bm25"
 [[concepts]]
 id = "baseline"
 term = "baseline"
-definition = "The ranker the store runs today is the baseline"
+definition = "A baseline is a simple method, or the system already in use, scored on the same data with the same measure as anything new. The comparison shows whether the new one is worth its cost."
 section = "diff-runs-per-query"
 example = "diff-semantic-against-bm25"
 
@@ -1753,20 +1753,20 @@ close-to = ["https://rollingedition.com/concepts/artificial-intelligence/baselin
 [[concepts]]
 id = "candidate-ranker"
 term = "candidate ranker"
-definition = "the ranker with the change is the candidate ranker"
+definition = "A candidate ranker is a new or changed ranking system being tested against the one now in use. It takes over only if it passes the test."
 section = "diff-runs-per-query"
 example = "diff-semantic-against-bm25"
 
 [[concepts]]
 id = "risk-sensitive-evaluation"
 term = "risk-sensitive evaluation"
-definition = "Risk-sensitive evaluation counts losses more heavily than wins."
+definition = "Risk-sensitive evaluation is a way to compare a new search system with the current one, counting a query made worse more heavily than a query made better. It favours changes that improve results without badly hurting any query."
 section = "weigh-losses-with-urisk"
 
 [[concepts]]
 id = "urisk"
 term = "URisk"
-definition = "The risk-sensitive measure of the TREC 2013 Web track is URisk."
+definition = "URisk is a score that compares a new search system with a baseline: the average of the per-query differences, after every drop is multiplied by a penalty. A system that hurts some queries badly can score low even when its plain average has gone up."
 formula = "URisk = (1 / N) × [ sum of Δ(q) over improved queries  −  (α + 1) × sum of |Δ(q)| over hurt queries ]"
 section = "weigh-losses-with-urisk"
 example = "urisk-of-two-candidates"
@@ -1778,7 +1778,7 @@ computed-from = ["baseline", "candidate-ranker", "per-query-differences"]
 [[concepts]]
 id = "sensitivity-check"
 term = "sensitivity check"
-definition = "a sensitivity check, which rescores both runs under two scenarios, one favouring each side"
+definition = "A sensitivity check is a repeat of an analysis under different assumptions, to see whether the conclusion changes. If the result holds in every case tried, it can be trusted more; if it flips, it rests on the assumption."
 section = "judge-new-results"
 example = "unjudged-score-range"
 
@@ -1799,7 +1799,7 @@ prerequisite-of = ["sample-ratio-mismatch", "peeking"]
 [[concepts]]
 id = "control"
 term = "control"
-definition = "The current system is the control"
+definition = "The control is the group in an experiment that keeps the current version, while the treatment group gets the change. Comparing the two gives an estimate of what the change did."
 section = "run-an-ab-test"
 
 [concepts.relations]
@@ -1809,7 +1809,7 @@ contrasts-with = ["treatment"]
 [[concepts]]
 id = "treatment"
 term = "treatment"
-definition = "the changed system is the treatment"
+definition = "The treatment, in an experiment, is the change being tested, such as a new ranking or price, and also the group that gets it. Its results are compared with those of the control, the group that keeps the current version."
 section = "run-an-ab-test"
 
 [concepts.relations]
@@ -1819,7 +1819,7 @@ part-of = ["ab-test"]
 id = "aa-test"
 term = "A/A test"
 aliases = ["A/A tests"]
-definition = "an A/A test, in which both groups get the same system"
+definition = "An A/A test is an experiment in which both groups get the same version, so any difference it finds comes from chance or from a fault in the setup. Repeated, it shows how often the setup reports a winner when there is none."
 section = "run-an-ab-test"
 example = "aa-tests-with-peeking"
 
@@ -1837,7 +1837,7 @@ close-to = ["https://rollingedition.com/concepts/experimentation/peeking"]
 id = "sample-ratio-mismatch"
 term = "sample ratio mismatch"
 aliases = ["SRM"]
-definition = "A sample ratio mismatch (SRM) means users went missing from one group or were added to it unevenly"
+definition = "A sample ratio mismatch (SRM) is when an experiment's group sizes differ from the planned split by more than chance explains, such as 52/48 instead of 50/50 over many users. It signals a fault, so the results shouldn't be trusted until the cause is known."
 section = "run-an-ab-test"
 
 [[concepts]]
@@ -1851,7 +1851,7 @@ example = "sample-size-from-power"
 [[concepts]]
 id = "interleaving"
 term = "Interleaving"
-definition = "Interleaving shows each shopper one list that mixes two rankers' results."
+definition = "Interleaving is a way to compare two search rankings with real users: each person sees one list that mixes results from both, and the ranking whose results get more clicks wins. It usually needs far less traffic than an A/B test."
 section = "team-draft-interleaving"
 example = "team-draft-one-query"
 
@@ -1862,7 +1862,7 @@ contrasts-with = ["ab-test"]
 id = "team-draft"
 term = "Team draft"
 aliases = ["team-draft interleaving"]
-definition = "Team draft interleaves two rankers' lists like picking teams for a game"
+definition = "Team draft is a way to interleave two search rankings, showing users one list mixed from both to see whose results they click more. The rankings take turns adding their best result not yet in the list, like captains picking teams, and each click counts for the ranking that added the result."
 section = "team-draft-interleaving"
 example = "team-draft-one-query"
 
