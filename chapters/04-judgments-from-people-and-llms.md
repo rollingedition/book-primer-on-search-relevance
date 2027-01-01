@@ -32,7 +32,7 @@ The `guidelines` prompt is the longer of the two, at {{out:print-judging-guideli
 
 Before you trust a second judge, measure how often it agrees with the first. **Observed agreement** is the share of items on which two judges give the same label, such as relevant or not relevant. It includes matches that would happen by chance, which measures such as Cohen's kappa correct for. Here the items are pairs of a query and a product, and the labels are grades. That share is the obvious number, and it flatters. Two judges who guessed independently would agree on some pairs by chance, and on more of them when both use one label often.
 
-**Cohen's kappa** is a measure of how far two raters agree beyond chance: 1 is full agreement and 0 is what chance would give. Chance is worked out from how often each rater uses each label. For two judges, that means comparing the observed agreement with the agreement expected if each kept its own label shares but chose independently of the other ([scikit-learn documentation](https://scikit-learn.org/1.9/modules/generated/sklearn.metrics.cohen_kappa_score.html)):
+**Cohen's kappa** is a measure of how far two raters agree beyond chance: 1 is full agreement and 0 is what chance would give. Chance is worked out from how often each rater uses each label. For two judges, that means comparing the observed agreement with the agreement expected if each kept its own label shares but chose independently of the other ([scikit-learn documentation](https://scikit-learn.org/1.10/modules/generated/sklearn.metrics.cohen_kappa_score.html)):
 
 ```text
 kappa    = (observed - expected) / (1 - expected)
